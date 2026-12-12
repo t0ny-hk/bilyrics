@@ -1,0 +1,127 @@
+<resources>
+    <!-- English (default language, used when the system language is not supported). -->
+    <!-- Other languages: values-ru, values-zh, values-ko, values-ja, values-de, values-fr, values-it, values-ar, values-hi, values-es, values-pt -->
+    <string name="app_name">BiLyrics</string>
+
+    <!-- Notification access screen -->
+    <string name="permission_title">Notification access required</string>
+    <string name="permission_body">The app only reads which track is playing (title and artist). It does not read or send the content of your notifications.\n\nTap the button below, find “%1$s” in the list and turn the switch on.</string>
+    <string name="permission_button">Open settings</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="setting_hide_translation">Hide translation</string>
+    <string name="setting_dark_theme">Dark theme</string>
+    <string name="setting_font_size">Font size</string>
+    <string name="font_small">Small</string>
+    <string name="font_medium">Medium</string>
+    <string name="font_large">Large</string>
+    <string name="setting_target_language">Translate to</string>
+
+    <!-- Neural network connection -->
+    <string name="llm_section_title">Neural network (optional)</string>
+    <string name="llm_description">Connect any language model through its API (address, key and model name) for higher-quality translations. Without it, the app translates with Google ML Kit.</string>
+    <string name="llm_key">API key</string>
+    <string name="llm_url">API address (base URL)</string>
+    <string name="llm_model">Model name</string>
+    <string name="llm_save">Save</string>
+    <string name="llm_disconnect">Disconnect</string>
+    <string name="llm_status_connected">Connected: %1$s</string>
+    <string name="llm_status_none">Not connected — translating with Google ML Kit</string>
+
+    <!-- First-run dialog -->
+    <string name="onboarding_title">Connect a neural network?</string>
+    <string name="onboarding_body">You can now connect a neural network (LLM) through an API for higher-quality translations. You can do this later in Settings. Until then, the app translates with Google ML Kit Translate.</string>
+    <string name="onboarding_later">Later</string>
+
+    <!-- Contact us -->
+    <string name="feedback_button">Feedback</string>
+    <string name="feedback_subject">%1$s: feedback</string>
+    <string name="feedback_body">Contact address: %1$s\n\n</string>
+    <string name="feedback_chooser">Contact us</string>
+    <string name="feedback_no_app">No app available to send a message</string>
+
+    <!-- Lyrics screen -->
+    <string name="nothing_playing">Nothing is playing</string>
+    <string name="unknown_artist">Unknown artist</string>
+    <string name="idle_message">Play a song — the lyrics will appear here.</string>
+    <string name="source_caption">Source: %1$s</string>
+    <string name="note_mlkit">translated with ML Kit</string>
+    <string name="note_llm">translated by neural network</string>
+    <string name="note_llm_failed">neural network failed, translated with ML Kit</string>
+    <string name="note_failed">translation failed (check your internet connection)</string>
+    <string name="not_found">Sorry, song not found :(</string>
+    <string name="retry">Retry</string>
+
+    <!-- Search progress and errors -->
+    <string name="stage_searching">Searching for lyrics…</string>
+    <string name="stage_lrclib">Looking for the original on lrclib…</string>
+    <string name="stage_translating">Translating…</string>
+    <string name="stage_translating_mlkit">Translating… (the language model is downloaded the first time)</string>
+    <string name="error_network">Network error: %1$s</string>
+    <string name="error_lrclib">lrclib returned an unexpected response</string>
+
+    <!-- Menu, history and dialogs -->
+    <string name="menu_more">More options</string>
+    <string name="menu_history">History</string>
+    <string name="menu_about">About</string>
+    <string name="history_empty">No songs yet. Translated songs will appear here.</string>
+    <string name="history_hint">Long-press a song to delete it.</string>
+    <string name="history_langs">%1$s → %2$s</string>
+    <string name="history_original_only">%1$s · original only</string>
+    <string name="language_unknown">Unknown language</string>
+    <string name="filter_button">Filter</string>
+    <string name="filter_title">Filter by language</string>
+    <string name="filter_original">Original language</string>
+    <string name="filter_translation">Translation language</string>
+    <string name="filter_all">All</string>
+    <string name="filter_reset">Reset</string>
+    <string name="filter_done">Done</string>
+    <string name="delete_title">Delete from history?</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_title">Clear the whole history?</string>
+    <string name="clear_body">All saved songs and translations will be removed from this device.</string>
+    <string name="clear_confirm">Clear</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Neural network list and its dialogs -->
+    <string name="llm_add">Add neural network</string>
+    <string name="llm_edit">Edit</string>
+    <string name="llm_none_option">No neural network (ML Kit only)</string>
+    <string name="llm_delete_title">Remove this neural network?</string>
+    <string name="llm_dialog_add_title">New neural network</string>
+    <string name="llm_dialog_edit_title">Edit neural network</string>
+
+    <!-- About screen, privacy, disclaimer and licenses -->
+    <string name="about_version">Version: %1$s</string>
+    <string name="about_github">GitHub</string>
+    <string name="about_privacy">Privacy policy</string>
+    <string name="about_licenses">Third-party licenses</string>
+    <string name="about_disclaimer">Disclaimer</string>
+    <string name="licenses_intro">BiLyrics uses the following open-source and third-party components:</string>
+    <string name="licenses_apache">Apache License 2.0, full text: %1$s</string>
+    <string name="licenses_mlkit">ML Kit terms: %1$s</string>
+    <string name="title_privacy">Privacy</string>
+    <string name="title_licenses">Licenses</string>
+    <string name="search_hint">Artist or title</string>
+    <string name="search_button">Search</string>
+    <string name="history_empty_filtered">No songs found.</string>
+    <string name="privacy_edition">Edition of 12 December 2026</string>
+    <string name="privacy_s1">1. General provisions\n1.1. This Privacy Policy (the “Policy”) governs the processing of information in the BiLyrics mobile application (the “App”). The developer and operator of the App is Egorov A. (the “Developer”).\n1.2. The App has no servers of its own, advertising, analytics or user accounts. The Developer does not collect, receive, store or transmit any data of the user.\n1.3. By using the App, the user confirms that the user has read this Policy.</string>
+    <string name="privacy_s2">2. Access to notifications\nThe App uses access to notifications solely to read the media information that music players publish about the track being played: artist, title and, if available, album and duration. The content of notifications and messages is not read, stored or transmitted.\nSome apps, such as messengers playing voice messages, publish media information too. The App tries to ignore playback that does not look like music, but if such information looks like a track, it may be used as described in section 3.1.</string>
+    <string name="privacy_s3">3. Third-party services\n3.1. To obtain lyrics, the artist and title of the track and, if available, its album and duration are sent to the lrclib.net service; like any website, it receives the user’s IP address. If no lyrics are found for the current track, the App may also send the same information about another track recently played in a different player. Processing is governed by the rules of that service.\n3.2. If the user connects a neural network, the lyrics of the track and the user’s API key are sent to the service chosen by the user. The choice of the service and responsibility for it rest with the user; the Developer does not control such services.\n3.3. Google ML Kit translates on the device. The language models are downloaded from Google servers once for each language.</string>
+    <string name="privacy_s4">4. Data stored on the device\nThe translation history, saved lyrics, a short-term list of tracks for which no lyrics were found, settings and API keys are stored solely in the memory of the user’s device. API keys are stored in encrypted form (Android Keystore). This data is never sent to the Developer.\nThe history and saved lyrics can be deleted in the App: a single song by a long press in Menu → History, or everything with Menu → Settings → Clear history. All data can be deleted by clearing the App’s data in the Android settings or by uninstalling the App.</string>
+    <string name="privacy_s5">5. What the App does not do\nThe App does not send data to the Developer or to advertising or analytics services; does not access messages, contacts, files or location; and does not sell or transfer data to third parties.</string>
+    <string name="privacy_s6">6. Children\nThe App is not intended for children and does not knowingly collect personal data from anyone.</string>
+    <string name="privacy_s7">7. Changes to the Policy\nA new edition of the Policy is published in the App and in the project repository, indicating its date.</string>
+    <string name="privacy_s8">8. Contact details\nFor questions regarding this Policy, please write to: %1$s</string>
+    <string name="disclaimer_s1">1. Copyright\nThe lyrics belong to their respective rights holders. The App displays lyrics from the open lrclib.net database on the user’s device. The Developer does not place, publish or distribute the lyrics and does not claim any rights to them. Access to the lrclib API covers only the use of the API itself and does not grant any rights to the lyrics.</string>
+    <string name="disclaimer_s2">2. Machine translation\nThe translation is performed by Google ML Kit or by a neural network connected by the user and may contain errors. The Developer does not guarantee its accuracy or completeness.</string>
+    <string name="disclaimer_s3">3. Third-party services\nThe App works with the lrclib.net service, Google services and neural networks connected by the user. The Developer does not control these services and is not responsible for their operation, content or rules, including the cost of paid API use borne by the user.</string>
+    <string name="disclaimer_s4">4. Independence\nThe App is not affiliated with lrclib.net, Google or any music services and is not endorsed by them.</string>
+    <string name="disclaimer_s5">5. No warranties\nThe App is provided “as is”, without warranties of any kind. To the extent permitted by applicable law, the Developer is not liable for any losses arising from the use of the App or the inability to use it.</string>
+    <string name="disclaimer_s6">6. Rights holders\nRights holders who believe that their rights are affected may write to: %1$s</string>
+    <string name="perm_help_title">Can’t turn it on?</string>
+    <string name="perm_help_body">If the system shows “Restricted setting”, this is normal for apps installed from a file rather than from a store.\n1. Open the phone’s Settings → Apps → %1$s.\n2. Tap ⋮ (top right) and choose “Allow restricted settings”.\n3. Return here and turn on notification access again.</string>
+</resources>
