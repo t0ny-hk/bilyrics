@@ -14,8 +14,8 @@ android {
         targetSdk = 35
         // versionCode must grow with every release (Android uses it to decide what is newer);
         // versionName is the version people see and must match the Git tag (v1.0.0 -> "1.0.0").
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     buildTypes {

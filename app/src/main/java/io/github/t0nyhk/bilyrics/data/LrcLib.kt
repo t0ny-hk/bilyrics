@@ -41,7 +41,7 @@ object LrcLib {
      * to keep it in the code). Registration is optional and anonymous access remains available, so leave this empty
      * if the app is not registered. lrclib rejects an invalid ID with 401.
      */
-    private const val APP_ID = ""
+    private const val APP_ID = "QnlSs9ovpAnmAabkV0LSXY9NYz0JlkPuxtyf50NNLDA"
     private val headers: Map<String, String> =
         if (APP_ID.isBlank()) emptyMap() else mapOf("Lrclib-App-Id" to APP_ID)
 
