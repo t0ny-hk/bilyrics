@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -35,10 +36,33 @@ internal fun BackArrow() {
     }
 }
 
-/** A magnifier for the search (the text color of the outlined button). */
+
+/** A globe symbol for the LRCLIB source link. */
 @Composable
-internal fun SearchIcon() {
-    val color = MaterialTheme.colorScheme.primary
+internal fun GlobeIcon(color: Color = MaterialTheme.colorScheme.primary) {
+    Canvas(Modifier.size(20.dp)) {
+        val stroke = Stroke(width = 2.dp.toPx())
+        val center = Offset(size.width / 2f, size.height / 2f)
+        val radius = size.width * 0.43f
+        drawCircle(color, radius = radius, center = center, style = stroke)
+        // Meridians and equator, matching the outline weight of the other small icons.
+        val ovalWidth = size.width * 0.42f
+        drawOval(
+            color = color,
+            topLeft = Offset(center.x - ovalWidth / 2f, center.y - radius),
+            size = androidx.compose.ui.geometry.Size(ovalWidth, radius * 2f),
+            style = stroke,
+        )
+        drawLine(color, Offset(center.x - radius, center.y), Offset(center.x + radius, center.y), strokeWidth = stroke.width)
+        val latitudeY = radius * 0.52f
+        drawLine(color, Offset(center.x - radius * 0.84f, center.y - latitudeY), Offset(center.x + radius * 0.84f, center.y - latitudeY), strokeWidth = stroke.width)
+        drawLine(color, Offset(center.x - radius * 0.84f, center.y + latitudeY), Offset(center.x + radius * 0.84f, center.y + latitudeY), strokeWidth = stroke.width)
+    }
+}
+
+/** A magnifier for the search (by default the text color of the outlined button). */
+@Composable
+internal fun SearchIcon(color: Color = MaterialTheme.colorScheme.primary) {
     Canvas(Modifier.size(20.dp)) {
         val w = 2.dp.toPx()
         val r = size.width * 0.34f
@@ -80,8 +104,7 @@ internal fun FilterIcon(active: Boolean) {
 
 /** Three vertical dots (the ⋮ menu), drawn with a brush so they do not depend on the font. */
 @Composable
-internal fun MoreIcon() {
-    val color = MaterialTheme.colorScheme.onSurface
+internal fun MoreIcon(color: Color = MaterialTheme.colorScheme.onSurface) {
     Canvas(Modifier.size(24.dp)) {
         val r = 2.2.dp.toPx()
         listOf(0.2f, 0.5f, 0.8f).forEach { y ->

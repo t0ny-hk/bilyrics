@@ -1,5 +1,6 @@
 package io.github.t0nyhk.bilyrics.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -17,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -88,37 +91,45 @@ internal fun LlmSection(profiles: List<LlmProfile>, activeId: String?, vm: Lyric
     var editingId by rememberSaveable { mutableStateOf<String?>(null) }
     var deletingId by rememberSaveable { mutableStateOf<String?>(null) }
 
-    Column {
-        Text(
-            stringResource(R.string.llm_section_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            stringResource(R.string.llm_description),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(8.dp))
-
-        LlmChoiceRow(
-            selected = activeId == null,
-            title = stringResource(R.string.llm_none_option),
-            onSelect = { vm.selectProfile(null) },
-        )
-        profiles.forEach { p ->
-            LlmChoiceRow(
-                selected = p.id == activeId,
-                title = p.title,
-                onSelect = { vm.selectProfile(p.id) },
-                onEdit = { editingId = p.id },
-                onDelete = { deletingId = p.id },
+    // The section is a card: a mint background and a teal border, in the colors of the theme.
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(
+                stringResource(R.string.llm_section_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
             )
-        }
-        Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = { adding = true }, Modifier.fillMaxWidth()) {
-            Text("+  " + stringResource(R.string.llm_add))
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.llm_description),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
+
+            LlmChoiceRow(
+                selected = activeId == null,
+                title = stringResource(R.string.llm_none_option),
+                onSelect = { vm.selectProfile(null) },
+            )
+            profiles.forEach { p ->
+                LlmChoiceRow(
+                    selected = p.id == activeId,
+                    title = p.title,
+                    onSelect = { vm.selectProfile(p.id) },
+                    onEdit = { editingId = p.id },
+                    onDelete = { deletingId = p.id },
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = { adding = true }, Modifier.fillMaxWidth()) {
+                Text("+  " + stringResource(R.string.llm_add))
+            }
         }
     }
 

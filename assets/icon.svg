@@ -10,8 +10,8 @@
    sodipodi:docname="icon.svg"
    inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
    inkscape:export-filename="icon.svg"
-   inkscape:export-xdpi="32"
-   inkscape:export-ydpi="32"
+   inkscape:export-xdpi="287.99997"
+   inkscape:export-ydpi="287.99997"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -27,15 +27,15 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="10.099009"
-     inkscape:cx="593.42459"
-     inkscape:cy="360.92652"
+     inkscape:zoom="0.89263468"
+     inkscape:cx="509.727"
+     inkscape:cy="430.18718"
      inkscape:window-width="2560"
      inkscape:window-height="1377"
      inkscape:window-x="1912"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g4631">
+     inkscape:current-layer="layer1">
     <inkscape:grid
        type="xygrid"
        id="grid3780" />
@@ -164,9 +164,9 @@
            y="154.44833"
            ry="0" />
         <rect
-           style="display:inline;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:3.60255;stroke-dasharray:none;stroke-opacity:1"
+           style="display:inline;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:2.64583;stroke-dasharray:none;stroke-opacity:1"
            id="rect30753"
-           width="12.462358"
+           width="6.7220702"
            height="4.1093097"
            x="120.4585"
            y="154.36708"

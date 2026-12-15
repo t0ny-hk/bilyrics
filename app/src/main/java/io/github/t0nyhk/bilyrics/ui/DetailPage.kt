@@ -46,7 +46,7 @@ internal fun DetailPage(vm: LyricsViewModel, key: String?, onBack: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            SourceCaption(e.found)
+            SourceChips(e.found)
             LyricsList(e.found.lines, hide, FONT_SP[fontIndex.coerceIn(0, FONT_SP.lastIndex)])
         }
     }

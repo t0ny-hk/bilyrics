@@ -1,7 +1,6 @@
 package io.github.t0nyhk.bilyrics.ui
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
+import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -37,15 +38,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.t0nyhk.bilyrics.R
 import io.github.t0nyhk.bilyrics.model.HistoryItem
 import io.github.t0nyhk.bilyrics.ui.components.BackArrow
+import io.github.t0nyhk.bilyrics.ui.components.Badge
 import io.github.t0nyhk.bilyrics.ui.components.CloseIcon
 import io.github.t0nyhk.bilyrics.ui.components.FilterIcon
 import io.github.t0nyhk.bilyrics.ui.components.PageHeader
 import io.github.t0nyhk.bilyrics.ui.components.SearchIcon
+import io.github.t0nyhk.bilyrics.ui.components.SongCard
 import io.github.t0nyhk.bilyrics.ui.components.bleedStart
 import java.util.Locale
 
@@ -170,9 +174,17 @@ internal fun HistoryPage(
     }
 }
 
-/** The search row instead of the title: the arrow closes the search, the cross clears the query. */
+/**
+ * The search row instead of the title: the arrow closes the search, the cross clears the query. With [onSubmit] the
+ * keyboard gets a "search" key (the history is filtered while typing and does not need it).
+ */
 @Composable
-private fun SearchBar(query: String, onQueryChange: (String) -> Unit, onClose: () -> Unit) {
+internal fun SearchBar(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onClose: () -> Unit,
+    onSubmit: (() -> Unit)? = null,
+) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     Row(Modifier.fillMaxWidth().bleedStart(), verticalAlignment = Alignment.CenterVertically) {
@@ -182,6 +194,12 @@ private fun SearchBar(query: String, onQueryChange: (String) -> Unit, onClose: (
             onValueChange = onQueryChange,
             placeholder = { Text(stringResource(R.string.search_hint)) },
             singleLine = true,
+            keyboardOptions = if (onSubmit != null) {
+                KeyboardOptions(imeAction = ImeAction.Search)
+            } else {
+                KeyboardOptions.Default
+            },
+            keyboardActions = KeyboardActions(onSearch = { onSubmit?.invoke() }),
             trailingIcon = if (query.isNotEmpty()) {
                 { IconButton(onClick = { onQueryChange("") }) { CloseIcon() } }
             } else null,
@@ -191,35 +209,46 @@ private fun SearchBar(query: String, onQueryChange: (String) -> Unit, onClose: (
 }
 
 /**
- * A history row: "Artist — Title" in large type, below it in small type which language it was translated from and into.
+ * A history card: "Artist — Title" in large type, below it a badge with the languages ("JA → EN") and when the song
+ * was saved.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HistoryRow(item: HistoryItem, unknown: String, onClick: () -> Unit, onLongClick: () -> Unit) {
-    val source = languageName(item.sourceLang, unknown)
-    val langs = if (item.translated) {
-        stringResource(R.string.history_langs, source, languageName(item.target, unknown))
+    val badge = if (item.translated) {
+        "${(item.sourceBase ?: "?").uppercase()} → ${item.target.uppercase()}"
     } else {
-        stringResource(R.string.history_original_only, source)
+        stringResource(R.string.history_original_only, languageName(item.sourceLang, unknown))
     }
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(vertical = 10.dp)
-    ) {
+    val saved = remember(item.savedAt) { relativeTime(item.savedAt) }
+
+    SongCard(onClick, onLongClick) {
         Text(
             "${item.artist} — ${item.title}",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
         )
-        Text(
-            langs,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Badge(badge)
+            if (saved.isNotEmpty()) {
+                Text(
+                    saved,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
+
+/** "2 days ago" in the system language; empty if the time is not known (entries of older versions). */
+private fun relativeTime(savedAt: Long): String =
+    if (savedAt <= 0) "" else DateUtils.getRelativeTimeSpanString(
+        savedAt,
+        System.currentTimeMillis(),
+        DateUtils.MINUTE_IN_MILLIS,
+        DateUtils.FORMAT_ABBREV_RELATIVE,
+    ).toString()
 
 /** The history filter: by original language and by translation language (null = "All"). */
 @Composable
