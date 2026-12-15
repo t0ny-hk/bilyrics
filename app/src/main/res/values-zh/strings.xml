@@ -35,13 +35,14 @@
     <string name="note_mlkit">由 ML Kit 翻译</string>
     <string name="note_llm">由神经网络翻译</string>
     <string name="note_llm_failed">神经网络出错，已改用 ML Kit 翻译</string>
+    <string name="note_llm_partial">神经网络在 %2$d 个部分中有 %1$d 个出错，这些部分已改用 ML Kit 翻译</string>
     <string name="note_failed">翻译失败（请检查网络连接）</string>
     <string name="not_found">抱歉，未找到这首歌 :(</string>
     <string name="retry">重试</string>
     <string name="stage_searching">正在查找歌词…</string>
     <string name="stage_lrclib">正在 lrclib 上查找原文…</string>
     <string name="stage_translating">正在翻译…</string>
-    <string name="stage_translating_mlkit">正在翻译…（首次使用需下载语言模型）</string>
+    <string name="stage_translating_mlkit">正在下载模型…</string>
     <string name="error_network">网络错误：%1$s</string>
     <string name="error_lrclib">lrclib 返回了意外的响应</string>
     <string name="menu_more">更多选项</string>

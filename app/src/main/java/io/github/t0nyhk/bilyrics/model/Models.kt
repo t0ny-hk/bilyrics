@@ -11,13 +11,17 @@ data class Track(
     val durationSec: Int = 0,
 )
 
-/** One line of text: the original plus its translation. An empty pair is a break between verses. */
-data class LyricLine(val original: String, val translation: String) {
+/**
+ * One line of text: the original plus its translation. An empty pair is a break between verses. [startMs] is when the
+ * line starts in the recording (for the synced lyrics), or -1 if the time is not known.
+ */
+data class LyricLine(val original: String, val translation: String, val startMs: Long = -1L) {
     val isBreak: Boolean get() = original.isBlank() && translation.isBlank()
+    val isTimed: Boolean get() = startMs >= 0
 }
 
 /** A remark about the found text; its text comes from the resources (system language). */
-enum class Note { TRANSLATED_ML_KIT, TRANSLATED_LLM, LLM_FAILED_USED_ML_KIT, TRANSLATION_FAILED }
+enum class Note { TRANSLATED_ML_KIT, TRANSLATED_LLM, LLM_PARTLY_FAILED, LLM_FAILED_USED_ML_KIT, TRANSLATION_FAILED }
 
 sealed interface LyricsResult {
     /** [source] is where the text comes from, [note] is a remark about the translation (null if there was none). */
@@ -28,6 +32,14 @@ sealed interface LyricsResult {
         val note: Note?,
         /** The technical reason if the translation failed (shown in the caption). */
         val detail: String? = null,
+        /** With [Note.LLM_PARTLY_FAILED]: how many of the [totalParts] parts the neural network did not translate. */
+        val failedParts: Int = 0,
+        val totalParts: Int = 0,
+        /**
+         * While the translation is still going (for example, a language model is downloading) the lyrics are already
+         * shown without it, and this is what the app is doing now. It is never stored.
+         */
+        val progress: String? = null,
     ) : LyricsResult
 
     data object NotFound : LyricsResult

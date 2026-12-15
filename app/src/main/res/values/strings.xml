@@ -49,6 +49,7 @@
     <string name="note_mlkit">translated with ML Kit</string>
     <string name="note_llm">translated by neural network</string>
     <string name="note_llm_failed">neural network failed, translated with ML Kit</string>
+    <string name="note_llm_partial">neural network failed on %1$d of %2$d parts, translated those with ML Kit</string>
     <string name="note_failed">translation failed (check your internet connection)</string>
     <string name="not_found">Sorry, song not found :(</string>
     <string name="retry">Retry</string>
@@ -57,7 +58,7 @@
     <string name="stage_searching">Searching for lyrics…</string>
     <string name="stage_lrclib">Looking for the original on lrclib…</string>
     <string name="stage_translating">Translating…</string>
-    <string name="stage_translating_mlkit">Translating… (the language model is downloaded the first time)</string>
+    <string name="stage_translating_mlkit">Downloading model…</string>
     <string name="error_network">Network error: %1$s</string>
     <string name="error_lrclib">lrclib returned an unexpected response</string>
 

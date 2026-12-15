@@ -85,10 +85,13 @@ object Http {
             val code = conn.responseCode
             val stream = if (code in 200..299) conn.inputStream else conn.errorStream
             val text = stream?.use { it.readBytes() }?.toString(Charsets.UTF_8).orEmpty()
-            if (code !in 200..299) throw IOException("HTTP $code: ${text.take(200)}")
+            if (code !in 200..299) throw HttpException(code, "HTTP $code: ${text.take(200)}")
             return text
         } finally {
             conn.disconnect()
         }
     }
 }
+
+/** The server answered with an error status [code]. */
+class HttpException(val code: Int, message: String) : IOException(message)

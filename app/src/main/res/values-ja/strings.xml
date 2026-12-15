@@ -35,13 +35,14 @@
     <string name="note_mlkit">ML Kit で翻訳</string>
     <string name="note_llm">ニューラルネットワークで翻訳</string>
     <string name="note_llm_failed">ニューラルネットワークでエラー、ML Kit で翻訳</string>
+    <string name="note_llm_partial">ニューラルネットワークが %2$d 個中 %1$d 個のパートでエラー、その部分は ML Kit で翻訳</string>
     <string name="note_failed">翻訳に失敗しました（インターネット接続を確認してください）</string>
     <string name="not_found">申し訳ありません、曲が見つかりませんでした :(</string>
     <string name="retry">再試行</string>
     <string name="stage_searching">歌詞を検索中…</string>
     <string name="stage_lrclib">lrclib で原文を検索中…</string>
     <string name="stage_translating">翻訳中…</string>
-    <string name="stage_translating_mlkit">翻訳中…（初回は言語モデルをダウンロードします）</string>
+    <string name="stage_translating_mlkit">モデルをダウンロード中…</string>
     <string name="error_network">ネットワークエラー: %1$s</string>
     <string name="error_lrclib">lrclib から予期しない応答が返されました</string>
     <string name="menu_more">その他のオプション</string>

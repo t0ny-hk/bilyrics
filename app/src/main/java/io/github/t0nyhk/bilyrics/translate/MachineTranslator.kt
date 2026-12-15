@@ -58,7 +58,7 @@ object MachineTranslator {
                 .build()
         )
         try {
-            translator.downloadModelIfNeeded().await()
+            withDownloadTimeout(MODEL_DOWNLOAD_TIMEOUT_MS) { translator.downloadModelIfNeeded().await() }
             return lines.map { line ->
                 if (line.isBlank()) LyricLine("", "")
                 else LyricLine(line, translator.translate(line).await())

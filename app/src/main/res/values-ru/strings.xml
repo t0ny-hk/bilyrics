@@ -35,13 +35,14 @@
     <string name="note_mlkit">переведено через ML Kit</string>
     <string name="note_llm">переведено нейросетью</string>
     <string name="note_llm_failed">нейросеть не ответила, переведено через ML Kit</string>
+    <string name="note_llm_partial">нейросеть не ответила в %1$d из %2$d частей, они переведены через ML Kit</string>
     <string name="note_failed">перевод не удался (проверьте интернет)</string>
     <string name="not_found">Увы, песня не найдена :(</string>
     <string name="retry">Повторить</string>
     <string name="stage_searching">Ищу текст…</string>
     <string name="stage_lrclib">Ищу оригинал на lrclib…</string>
     <string name="stage_translating">Перевожу…</string>
-    <string name="stage_translating_mlkit">Перевожу… (в первый раз скачивается языковая модель)</string>
+    <string name="stage_translating_mlkit">Скачиваю модель…</string>
     <string name="error_network">Ошибка сети: %1$s</string>
     <string name="error_lrclib">lrclib вернул неожиданный ответ</string>
     <string name="menu_more">Ещё</string>

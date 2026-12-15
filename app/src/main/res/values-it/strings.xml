@@ -35,13 +35,14 @@
     <string name="note_mlkit">tradotto con ML Kit</string>
     <string name="note_llm">tradotto da rete neurale</string>
     <string name="note_llm_failed">rete neurale non riuscita, tradotto con ML Kit</string>
+    <string name="note_llm_partial">rete neurale non riuscita in %1$d parti su %2$d, queste tradotte con ML Kit</string>
     <string name="note_failed">traduzione non riuscita (controlla la connessione a Internet)</string>
     <string name="not_found">Spiacenti, brano non trovato :(</string>
     <string name="retry">Riprova</string>
     <string name="stage_searching">Ricerca del testo…</string>
     <string name="stage_lrclib">Ricerca dell’originale su lrclib…</string>
     <string name="stage_translating">Traduzione in corso…</string>
-    <string name="stage_translating_mlkit">Traduzione in corso… (la prima volta viene scaricato il modello linguistico)</string>
+    <string name="stage_translating_mlkit">Download del modello…</string>
     <string name="error_network">Errore di rete: %1$s</string>
     <string name="error_lrclib">lrclib ha restituito una risposta inattesa</string>
     <string name="menu_more">Altre opzioni</string>

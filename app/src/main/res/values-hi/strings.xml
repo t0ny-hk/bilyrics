@@ -35,13 +35,14 @@
     <string name="note_mlkit">ML Kit से अनुवादित</string>
     <string name="note_llm">न्यूरल नेटवर्क से अनुवादित</string>
     <string name="note_llm_failed">न्यूरल नेटवर्क विफल, ML Kit से अनुवादित</string>
+    <string name="note_llm_partial">न्यूरल नेटवर्क %2$d में से %1$d हिस्सों में विफल, उन्हें ML Kit से अनुवादित किया गया</string>
     <string name="note_failed">अनुवाद विफल (इंटरनेट कनेक्शन जाँचें)</string>
     <string name="not_found">माफ़ करें, गाना नहीं मिला :(</string>
     <string name="retry">फिर से प्रयास करें</string>
     <string name="stage_searching">बोल खोजे जा रहे हैं…</string>
     <string name="stage_lrclib">lrclib पर मूल बोल खोजे जा रहे हैं…</string>
     <string name="stage_translating">अनुवाद हो रहा है…</string>
-    <string name="stage_translating_mlkit">अनुवाद हो रहा है… (पहली बार भाषा मॉडल डाउनलोड होता है)</string>
+    <string name="stage_translating_mlkit">मॉडल डाउनलोड हो रहा है…</string>
     <string name="error_network">नेटवर्क त्रुटि: %1$s</string>
     <string name="error_lrclib">lrclib से अप्रत्याशित प्रतिक्रिया मिली</string>
     <string name="menu_more">और विकल्प</string>

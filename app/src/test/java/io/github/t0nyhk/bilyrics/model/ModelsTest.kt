@@ -21,9 +21,17 @@ class ModelsTest {
     }
 
     @Test
+    fun lyricLineHasATimeOnlyWhenItIsKnown() {
+        assertFalse(LyricLine("a", "b").isTimed)
+        assertTrue(LyricLine("a", "b", startMs = 0).isTimed)
+        assertTrue(LyricLine("a", "b", startMs = 1_500).isTimed)
+    }
+
+    @Test
     fun historyItemIsTranslatedOnlyWhenATranslatorSucceeded() {
         assertTrue(item(Note.TRANSLATED_ML_KIT).translated)
         assertTrue(item(Note.TRANSLATED_LLM).translated)
+        assertFalse(item(Note.LLM_PARTLY_FAILED).translated)
         assertFalse(item(Note.LLM_FAILED_USED_ML_KIT).translated)
         assertFalse(item(Note.TRANSLATION_FAILED).translated)
         assertFalse(item(null).translated)

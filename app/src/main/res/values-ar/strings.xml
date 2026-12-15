@@ -35,13 +35,14 @@
     <string name="note_mlkit">تمت الترجمة عبر ML Kit</string>
     <string name="note_llm">تمت الترجمة بالشبكة العصبية</string>
     <string name="note_llm_failed">فشلت الشبكة العصبية، تمت الترجمة عبر ML Kit</string>
+    <string name="note_llm_partial">فشلت الشبكة العصبية في %1$d من %2$d أجزاء، وتمت ترجمتها عبر ML Kit</string>
     <string name="note_failed">فشلت الترجمة (تحقق من اتصال الإنترنت)</string>
     <string name="not_found">عذرًا، لم يتم العثور على الأغنية :(</string>
     <string name="retry">إعادة المحاولة</string>
     <string name="stage_searching">جارٍ البحث عن الكلمات…</string>
     <string name="stage_lrclib">جارٍ البحث عن النص الأصلي في lrclib…</string>
     <string name="stage_translating">جارٍ الترجمة…</string>
-    <string name="stage_translating_mlkit">جارٍ الترجمة… (يتم تنزيل النموذج اللغوي في المرة الأولى)</string>
+    <string name="stage_translating_mlkit">جارٍ تنزيل النموذج…</string>
     <string name="error_network">خطأ في الشبكة: %1$s</string>
     <string name="error_lrclib">أعاد lrclib استجابة غير متوقعة</string>
     <string name="menu_more">المزيد من الخيارات</string>

@@ -35,13 +35,14 @@
     <string name="note_mlkit">traducido con ML Kit</string>
     <string name="note_llm">traducido por red neuronal</string>
     <string name="note_llm_failed">falló la red neuronal, traducido con ML Kit</string>
+    <string name="note_llm_partial">falló la red neuronal en %1$d de %2$d partes, esas se tradujeron con ML Kit</string>
     <string name="note_failed">falló la traducción (comprueba tu conexión a Internet)</string>
     <string name="not_found">Lo sentimos, no se encontró la canción :(</string>
     <string name="retry">Reintentar</string>
     <string name="stage_searching">Buscando la letra…</string>
     <string name="stage_lrclib">Buscando el original en lrclib…</string>
     <string name="stage_translating">Traduciendo…</string>
-    <string name="stage_translating_mlkit">Traduciendo… (la primera vez se descarga el modelo de idioma)</string>
+    <string name="stage_translating_mlkit">Descargando modelo…</string>
     <string name="error_network">Error de red: %1$s</string>
     <string name="error_lrclib">lrclib devolvió una respuesta inesperada</string>
     <string name="menu_more">Más opciones</string>

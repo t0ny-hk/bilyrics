@@ -75,51 +75,74 @@ class LyricsRepository(context: Context) {
      * song from [alternatives] is tried: another session that looks more like music (for example, VK Music while a
      * voice message is "playing"). The fallback is requested only after the main one fails, so data of other sessions
      * is not sent over the network without need.
-     * [llm] is the neural network settings or null; [onStage] is called from a background thread.
+     * [llm] is the neural network settings or null. [onPreview] gets the original lyrics as soon as they are found, and
+     * [onStage] what the app is doing now; both are called from a background thread.
      */
     suspend fun load(
         track: Track,
         alternatives: List<Track>,
         target: Lang,
         llm: LlmConfig?,
+        onPreview: (LyricsResult.Found) -> Unit = {},
         onStage: (String) -> Unit = {},
     ): Loaded {
-        val first = loadOne(track, target, llm, onStage)
+        val first = loadOne(track, target, llm, onPreview, onStage)
         if (first !is LyricsResult.NotFound) return Loaded(first, track)
 
         val firstKey = SlugBuilder.cacheKey(track)
         for (alt in alternatives.filter { SlugBuilder.cacheKey(it) != firstKey }.take(MAX_ALTERNATIVES)) {
-            val r = loadOne(alt, target, llm, onStage)
+            val r = loadOne(alt, target, llm, onPreview, onStage)
             if (r is LyricsResult.Found) return Loaded(r, alt)
         }
         return Loaded(first, track)
+    }
+
+    /**
+     * Translates a song that is already known (picked in the manual search). The result is cached under the same key
+     * as a song found by the player, so it also appears in the history.
+     */
+    suspend fun loadSong(
+        song: LrcTrack,
+        target: Lang,
+        llm: LlmConfig?,
+        onPreview: (LyricsResult.Found) -> Unit = {},
+        onStage: (String) -> Unit = {},
+    ): LyricsResult {
+        val track = Track(artist = song.artist, title = song.title, sourcePackage = null, playing = false)
+        return loadOne(track, target, llm, onPreview, onStage, ready = song)
     }
 
     private suspend fun loadOne(
         track: Track,
         target: Lang,
         llm: LlmConfig?,
+        onPreview: (LyricsResult.Found) -> Unit,
         onStage: (String) -> Unit,
+        ready: LrcTrack? = null,
     ): LyricsResult = withContext(Dispatchers.IO) {
         val engine = if (llm != null) "llm" else "mlkit"
         val key = "${SlugBuilder.cacheKey(track)}__${target.code}__$engine"
         readFile(File(dir, "$key.json"))?.let { return@withContext it.found }
 
-        if (isRecentlyNotFound(track)) return@withContext LyricsResult.NotFound
+        // A song picked in the manual search is already known, so lrclib is not asked about it again.
+        val song: LrcTrack = ready ?: run {
+            if (isRecentlyNotFound(track)) return@withContext LyricsResult.NotFound
 
-        onStage(appContext.getString(R.string.stage_lrclib))
-        val song: LrcTrack? = try {
-            LrcLib.find(track)
-        } catch (e: IOException) {
-            return@withContext LyricsResult.Error(
-                appContext.getString(R.string.error_network, e.message ?: e.javaClass.simpleName)
-            )
-        } catch (e: JSONException) {
-            return@withContext LyricsResult.Error(appContext.getString(R.string.error_lrclib))
-        }
-        if (song == null) {
-            rememberNotFound(track)
-            return@withContext LyricsResult.NotFound
+            onStage(appContext.getString(R.string.stage_lrclib))
+            val looked: LrcTrack? = try {
+                LrcLib.find(track)
+            } catch (e: IOException) {
+                return@withContext LyricsResult.Error(
+                    appContext.getString(R.string.error_network, e.message ?: e.javaClass.simpleName)
+                )
+            } catch (e: JSONException) {
+                return@withContext LyricsResult.Error(appContext.getString(R.string.error_lrclib))
+            }
+            if (looked == null) {
+                rememberNotFound(track)
+                return@withContext LyricsResult.NotFound
+            }
+            looked
         }
         val lines = song.lines.take(MAX_LINES)
 
@@ -138,6 +161,9 @@ class LyricsRepository(context: Context) {
             return@withContext result
         }
 
+        // The original is shown right away: a translation can take long (a neural network, or a language model that
+        // has to be downloaded first), and the lyrics are useful even before it is ready.
+        onPreview(found(ctx, lines.map { LyricLine(it, "") }, null))
         translate(ctx, lines, llm, onStage)
     }
 
@@ -147,18 +173,22 @@ class LyricsRepository(context: Context) {
         llm: LlmConfig?,
         onStage: (String) -> Unit,
     ): LyricsResult.Found {
-        var llmFailed = false
+        var llmOutcome: LlmTranslator.Outcome? = null
         var llmError: String? = null
 
         if (llm != null) {
             onStage(appContext.getString(R.string.stage_translating))
             try {
-                val result = found(ctx, LlmTranslator.translate(lines, ctx.target, llm), Note.TRANSLATED_LLM)
-                writeCache(ctx, result)
-                return result
+                val outcome = LlmTranslator.translate(lines, ctx.target, llm)
+                if (outcome.failedParts == 0) {
+                    val translated = lines.mapIndexed { i, line -> LyricLine(line, outcome.lines[i].orEmpty()) }
+                    return found(ctx, translated, Note.TRANSLATED_LLM).also { writeCache(ctx, it) }
+                }
+                // Some parts failed: what the neural network did translate is kept, ML Kit does the rest.
+                llmOutcome = outcome
+                llmError = outcome.firstError
             } catch (e: Exception) {
                 currentCoroutineContext().ensureActive()
-                llmFailed = true // fallback: ML Kit
                 llmError = e.message ?: e.javaClass.simpleName
             }
         }
@@ -169,29 +199,71 @@ class LyricsRepository(context: Context) {
                 else R.string.stage_translating
             )
         )
+        val done = llmOutcome?.lines // null entries are the lines that still have to be translated
         return try {
             if (ctx.sourceTag == null) error("language of the song is unknown")
-            val translated = MachineTranslator.translate(lines, ctx.sourceTag, ctx.target)
-            if (llmFailed) {
-                // not cached: the neural network will be tried again next time
-                found(ctx, translated, Note.LLM_FAILED_USED_ML_KIT, llmError)
+            val translated = if (done == null) {
+                MachineTranslator.translate(lines, ctx.sourceTag, ctx.target)
             } else {
+                finishWithMlKit(ctx, lines, done)
+            }
+            if (llm == null) {
                 found(ctx, translated, Note.TRANSLATED_ML_KIT).also { writeCache(ctx, it) }
+            } else {
+                // not cached: the neural network will be tried again next time
+                val outcome = llmOutcome
+                val partly = outcome != null && outcome.failedParts < outcome.parts
+                found(
+                    ctx,
+                    translated,
+                    if (partly) Note.LLM_PARTLY_FAILED else Note.LLM_FAILED_USED_ML_KIT,
+                    llmError,
+                    failedParts = outcome?.failedParts ?: 0,
+                    totalParts = outcome?.parts ?: 0,
+                )
             }
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
-            // The original is shown but not cached, so the translation will be tried again next time.
+            // What the neural network translated (if anything) and the original are shown, but not cached, so the
+            // translation will be tried again next time.
             found(
                 ctx,
-                lines.map { LyricLine(it, "") },
+                lines.mapIndexed { i, line -> LyricLine(line, done?.get(i).orEmpty()) },
                 Note.TRANSLATION_FAILED,
                 e.message ?: e.javaClass.simpleName,
             )
         }
     }
 
-    private fun found(ctx: Ctx, lines: List<LyricLine>, note: Note?, detail: String? = null) =
-        LyricsResult.Found(ctx.song.url, lines, "lrclib", note, detail)
+    /** Translates with ML Kit only the lines that the neural network did not translate ([done] has null for them). */
+    private suspend fun finishWithMlKit(ctx: Ctx, lines: List<String>, done: List<String?>): List<LyricLine> {
+        val missing = lines.indices.filter { lines[it].isNotBlank() && done[it] == null }
+        val byIndex = if (missing.isEmpty()) {
+            emptyMap()
+        } else {
+            val translated = MachineTranslator.translate(missing.map { lines[it] }, ctx.sourceTag!!, ctx.target)
+            missing.zip(translated).associate { (i, line) -> i to line.translation }
+        }
+        return lines.mapIndexed { i, line -> LyricLine(line, done[i] ?: byIndex[i].orEmpty()) }
+    }
+
+    /** The result with the start times of the lines (if the song is synced) added to [lines]. */
+    private fun found(
+        ctx: Ctx,
+        lines: List<LyricLine>,
+        note: Note?,
+        detail: String? = null,
+        failedParts: Int = 0,
+        totalParts: Int = 0,
+    ): LyricsResult.Found {
+        val times = ctx.song.timesMs
+        val timed = if (times == null) {
+            lines
+        } else {
+            lines.mapIndexed { i, line -> line.copy(startMs = times.getOrElse(i) { -1L }) }
+        }
+        return LyricsResult.Found(ctx.song.url, timed, "lrclib", note, detail, failedParts, totalParts)
+    }
 
     /** Whether the song's language (a code like "fr" or "ja-Latn") matches the translation language. */
     private fun sameLanguage(sourceTag: String, target: Lang): Boolean {
@@ -233,7 +305,7 @@ class LyricsRepository(context: Context) {
             val arr = obj.getJSONArray("lines")
             val lines = List(arr.length()) { i ->
                 val p = arr.getJSONArray(i)
-                LyricLine(p.getString(0), p.getString(1))
+                LyricLine(p.getString(0), p.getString(1), if (p.length() > 2) p.optLong(2, -1L) else -1L)
             }
             val note = if (obj.isNull("note")) null else Note.valueOf(obj.getString("note"))
             val found = LyricsResult.Found(
@@ -260,7 +332,11 @@ class LyricsRepository(context: Context) {
 
     private fun writeCache(ctx: Ctx, r: LyricsResult.Found) {
         val arr = JSONArray()
-        r.lines.forEach { arr.put(JSONArray().put(it.original).put(it.translation)) }
+        r.lines.forEach {
+            val row = JSONArray().put(it.original).put(it.translation)
+            if (it.isTimed) row.put(it.startMs)
+            arr.put(row)
+        }
         val obj = JSONObject()
             .put("url", r.url)
             .put("source", r.source)
@@ -276,7 +352,8 @@ class LyricsRepository(context: Context) {
     }
 
     private companion object {
-        const val MAX_LINES = 300
+        /** A longer song is cut (the lines are translated in parts, so a long text is no problem). */
+        const val MAX_LINES = 600
         /** How many fallback songs to try after the main one fails. */
         const val MAX_ALTERNATIVES = 1
         const val NOT_FOUND_TTL_MS = 6 * 60 * 60 * 1000L

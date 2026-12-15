@@ -35,13 +35,14 @@
     <string name="note_mlkit">mit ML Kit übersetzt</string>
     <string name="note_llm">vom neuronalen Netz übersetzt</string>
     <string name="note_llm_failed">Neuronales Netz fehlgeschlagen, mit ML Kit übersetzt</string>
+    <string name="note_llm_partial">Neuronales Netz bei %1$d von %2$d Teilen fehlgeschlagen, diese mit ML Kit übersetzt</string>
     <string name="note_failed">Übersetzung fehlgeschlagen (Internetverbindung prüfen)</string>
     <string name="not_found">Leider wurde der Song nicht gefunden :(</string>
     <string name="retry">Erneut versuchen</string>
     <string name="stage_searching">Suche Songtext …</string>
     <string name="stage_lrclib">Suche Original auf lrclib …</string>
     <string name="stage_translating">Übersetze …</string>
-    <string name="stage_translating_mlkit">Übersetze … (beim ersten Mal wird das Sprachmodell heruntergeladen)</string>
+    <string name="stage_translating_mlkit">Modell wird geladen …</string>
     <string name="error_network">Netzwerkfehler: %1$s</string>
     <string name="error_lrclib">lrclib hat eine unerwartete Antwort geliefert</string>
     <string name="menu_more">Weitere Optionen</string>
