@@ -16,9 +16,14 @@ object NowPlaying {
     private val _alternatives = MutableStateFlow<List<Track>>(emptyList())
     val alternatives: StateFlow<List<Track>> = _alternatives
 
-    fun set(track: Track?, alternatives: List<Track> = emptyList()) {
+    /** The playback position of [track]; used to highlight the current line of the synced lyrics. */
+    private val _clock = MutableStateFlow<PlaybackClock?>(null)
+    val clock: StateFlow<PlaybackClock?> = _clock
+
+    fun set(track: Track?, alternatives: List<Track> = emptyList(), clock: PlaybackClock? = null) {
         // Fallbacks first, then the main one: whoever sees the new song immediately sees its fallbacks too.
         _alternatives.value = alternatives
+        _clock.value = clock
         _track.value = track
     }
 }

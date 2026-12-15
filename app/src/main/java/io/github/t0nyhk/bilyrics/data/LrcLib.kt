@@ -7,8 +7,19 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URLEncoder
 
-/** A song from lrclib: its database id, the names stored there and the lines of the original lyrics. */
-data class LrcTrack(val id: Long, val artist: String, val title: String, val lines: List<String>) {
+/**
+ * A song from lrclib: its database id, the names stored there and the lines of the original lyrics. [timesMs] has the
+ * start time of every line (parallel to [lines]) if lrclib has the synced lyrics, otherwise it is null.
+ */
+data class LrcTrack(
+    val id: Long,
+    val artist: String,
+    val title: String,
+    val lines: List<String>,
+    val timesMs: List<Long>? = null,
+    val album: String = "",
+    val durationSec: Int = 0,
+) {
     /** The song's page on the lrclib site (the main page if there is no id). */
     val url: String get() = if (id > 0) "https://lrclib.net/tracks/$id" else "https://lrclib.net"
 }
@@ -45,8 +56,6 @@ object LrcLib {
     private val headers: Map<String, String> =
         if (APP_ID.isBlank()) emptyMap() else mapOf("Lrclib-App-Id" to APP_ID)
 
-    private val timestamp = Regex("""^(\[\d+:\d+(\.\d+)?]\s*)+""")
-
     /**
      * The song with its original lyrics (an empty line is a break between verses), or null if it was not found.
      *
@@ -72,6 +81,17 @@ object LrcLib {
 
         val artistParam = artists.lastOrNull()?.let { "&artist_name=${enc(it)}" }.orEmpty()
         return search("$API/search?track_name=${enc(title)}$artistParam", track)
+    }
+
+    /**
+     * The manual search: songs whose title, artist or album contains [query] (lrclib returns at most 20). Records
+     * without lyrics are left out, because there is nothing to show or translate. A network failure is an IOException.
+     */
+    suspend fun searchSongs(query: String): List<LrcTrack> {
+        val q = query.trim()
+        if (q.isEmpty()) return emptyList()
+        val arr = JSONArray(request("$API/search?q=${enc(q)}") ?: "[]")
+        return (0 until arr.length()).mapNotNull { parseSong(arr.getJSONObject(it)) }
     }
 
     /** One request to /get: the song, or null (not found / no lyrics). A network failure is an IOException. */
@@ -115,29 +135,25 @@ object LrcLib {
 
     private fun isLatin(s: String) = s.any { it in 'a'..'z' }
 
-    private fun pick(o: JSONObject, track: Track): LrcTrack? {
-        if (o.optBoolean("instrumental", false)) return null
-        val raw = when {
-            !o.isNull("plainLyrics") && o.getString("plainLyrics").isNotBlank() -> o.getString("plainLyrics")
-            !o.isNull("syncedLyrics") && o.getString("syncedLyrics").isNotBlank() -> o.getString("syncedLyrics")
-            else -> return null
-        }
-        val lines = ArrayList<String>()
-        for (l in raw.lines()) {
-            val t = l.replace(timestamp, "").trim()
-            if (t.isEmpty() && (lines.isEmpty() || lines.last().isEmpty())) continue
-            lines += t
-        }
-        while (lines.isNotEmpty() && lines.last().isEmpty()) lines.removeAt(lines.lastIndex)
-        if (lines.count { s -> s.isNotEmpty() } < 4) return null
+    private fun pick(o: JSONObject, track: Track): LrcTrack? = parseSong(o, track.artist, track.title)
 
+    /** A song from a record of lrclib, or null if the record has no lyrics (or is an instrumental). */
+    private fun parseSong(o: JSONObject, fallbackArtist: String = "", fallbackTitle: String = ""): LrcTrack? {
+        if (o.optBoolean("instrumental", false)) return null
+        val song = LrcParser.toSong(o.stringOrNull("syncedLyrics"), o.stringOrNull("plainLyrics")) ?: return null
         return LrcTrack(
             id = o.optLong("id", -1),
-            artist = o.optString("artistName", "").ifBlank { track.artist },
-            title = o.optString("trackName", "").ifBlank { track.title },
-            lines = lines,
+            artist = o.optString("artistName", "").ifBlank { fallbackArtist },
+            title = o.optString("trackName", "").ifBlank { fallbackTitle },
+            lines = song.lines,
+            timesMs = song.timesMs,
+            album = o.stringOrNull("albumName").orEmpty(),
+            durationSec = o.optDouble("duration", 0.0).toInt(),
         )
     }
+
+    /** A string field, or null if it is missing or null (optString would return the text "null" for a JSON null). */
+    private fun JSONObject.stringOrNull(name: String): String? = if (isNull(name)) null else getString(name)
 
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 }

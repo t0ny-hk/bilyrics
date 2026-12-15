@@ -21,11 +21,26 @@ internal class SessionInfo(
     val durationSec: Int,
     val state: Int,
     val actions: Long,
+    val positionMs: Long,
+    val positionUpdatedAt: Long,
+    val speed: Float,
     val score: Int,
 ) {
     val playing: Boolean get() = state == PlaybackState.STATE_PLAYING
     val hasTitle: Boolean get() = title.isNotEmpty()
     val musicLike: Boolean get() = score >= SessionPicker.MUSIC_LIKE_MIN
+
+    /** Where the playback is now, or null if the player does not report the position. */
+    fun clock(): PlaybackClock? {
+        if (positionMs < 0) return null
+        return PlaybackClock(
+            trackKey = SlugBuilder.cacheKey(toTrack()),
+            positionMs = positionMs,
+            updatedAt = positionUpdatedAt,
+            speed = if (speed > 0f) speed else 1f,
+            playing = playing,
+        )
+    }
 
     fun toTrack() = Track(
         artist = artist,
@@ -65,6 +80,9 @@ internal object SessionPicker {
             .toInt().coerceAtLeast(0)
         val state = c.playbackState?.state ?: PlaybackState.STATE_NONE
         val actions = c.playbackState?.actions ?: 0L
+        val positionMs = c.playbackState?.position ?: -1L
+        val positionUpdatedAt = c.playbackState?.lastPositionUpdateTime ?: 0L
+        val speed = c.playbackState?.playbackSpeed ?: 1f
         val contentType = c.playbackInfo?.audioAttributes?.contentType
 
         var score = 0
@@ -91,6 +109,9 @@ internal object SessionPicker {
             durationSec = durationSec,
             state = state,
             actions = actions,
+            positionMs = positionMs,
+            positionUpdatedAt = positionUpdatedAt,
+            speed = speed,
             score = score,
         )
     }
