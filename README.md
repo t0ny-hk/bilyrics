@@ -6,7 +6,7 @@
 
 <div align="center">
   
-# BiLyrics: Listen & Translate
+# BiLyrics — listen and translate
 BiLyrics is an Android companion app for any music player. It sees which track is playing, finds the lyrics and shows them line by line: the original, and the translation right below it.
 
 [🇬🇧 English](README.md)&emsp;[🇷🇺 Russian](README.ru.md)
@@ -14,9 +14,10 @@ BiLyrics is an Android companion app for any music player. It sees which track i
 
 ## Features
 
-- Works with any player that shows a media notification (Spotify, YouTube Music, SoundCloud, Yandex Music, VK Music and others).
+- Works with any player that shows a media notification (Spotify, YouTube Music, Yandex Music, VK Music and others).
 - Translation into 12 languages: English, Russian, Chinese, Korean, Japanese, German, French, Italian, Arabic, Hindi, Spanish and Portuguese.
 - Translation is done by Google ML Kit right on the phone. Optionally you can connect a neural network: you need the service address, a key and a model name (DeepSeek, OpenRouter, Groq, Mistral and others will do). Several services can be saved and switched.
+- Manually search the LRCLIB database by song title or artist, choose a result and open its lyrics.
 - History of songs with search by artist or title and filters by language; open any song again without internet.
 - No ads, no analytics, no accounts.
 
