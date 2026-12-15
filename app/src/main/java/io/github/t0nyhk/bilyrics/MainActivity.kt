@@ -11,12 +11,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.t0nyhk.bilyrics.service.MediaListenerService
 import io.github.t0nyhk.bilyrics.ui.LyricsViewModel
 import io.github.t0nyhk.bilyrics.ui.MainContent
 import io.github.t0nyhk.bilyrics.ui.OnboardingDialog
 import io.github.t0nyhk.bilyrics.ui.PermissionScreen
 import io.github.t0nyhk.bilyrics.ui.theme.AppTheme
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -52,5 +56,21 @@ class MainActivity : ComponentActivity() {
         listenerGranted = NotificationManagerCompat
             .getEnabledListenerPackages(this)
             .contains(packageName)
+        if (listenerGranted) ensureListenerBound()
+    }
+
+    /**
+     * After the app data was cleared (or the app was force-stopped) the access is still granted, but the system does
+     * not bind the service again, and the app would say "play a song" forever. If the service has not connected soon
+     * after the start, ask the system to bind it.
+     */
+    private fun ensureListenerBound() {
+        lifecycleScope.launch {
+            delay(BIND_WAIT_MS)
+            if (!MediaListenerService.connected.value) MediaListenerService.rebind(applicationContext)
+        }
     }
 }
+
+/** How long the system gets to bind the service by itself after the app starts. */
+private const val BIND_WAIT_MS = 2_000L

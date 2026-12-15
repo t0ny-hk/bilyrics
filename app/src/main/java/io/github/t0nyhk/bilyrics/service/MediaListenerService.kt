@@ -1,12 +1,16 @@
 package io.github.t0nyhk.bilyrics.service
 
 import android.content.ComponentName
+import android.content.Context
+import android.content.pm.PackageManager
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.service.notification.NotificationListenerService
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * The service does nothing with notifications. Its mere presence plus the "Notification access" permission makes it
@@ -34,6 +38,7 @@ class MediaListenerService : NotificationListenerService() {
 
     override fun onListenerConnected() {
         super.onListenerConnected()
+        _connected.value = true
         val m = getSystemService(MediaSessionManager::class.java)
         val c = ComponentName(this, MediaListenerService::class.java)
         manager = m
@@ -55,7 +60,14 @@ class MediaListenerService : NotificationListenerService() {
         controllers = emptyList()
         lastMusic = null
         NowPlaying.set(null)
+        _connected.value = false
         super.onListenerDisconnected()
+        // The system disconnects a listener from time to time (for example, when it is short of memory): ask it to
+        // bind the service again, otherwise the app would not see what is playing until the next restart.
+        try {
+            NotificationListenerService.requestRebind(ComponentName(this, MediaListenerService::class.java))
+        } catch (_: Exception) {
+        }
     }
 
     private fun bind(list: List<MediaController>) {
@@ -81,6 +93,34 @@ class MediaListenerService : NotificationListenerService() {
             NowPlaying.set(null)
             return
         }
-        NowPlaying.set(chosen.toTrack(), alternatives.map { it.toTrack() })
+        NowPlaying.set(chosen.toTrack(), alternatives.map { it.toTrack() }, chosen.clock())
+    }
+
+    companion object {
+        private val _connected = MutableStateFlow(false)
+
+        /** Whether the system has bound the service, that is, whether the app can see the media sessions. */
+        val connected: StateFlow<Boolean> = _connected
+
+        /**
+         * After the app data is cleared or the app is force-stopped, the notification access stays granted but the
+         * system does not bind the service again, so the app would never see what is playing. Switching the component
+         * off and on makes the system bind it.
+         */
+        fun rebind(context: Context) {
+            val component = ComponentName(context, MediaListenerService::class.java)
+            val packages = context.packageManager
+            packages.setComponentEnabledSetting(
+                component,
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP,
+            )
+            packages.setComponentEnabledSetting(
+                component,
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP,
+            )
+            NotificationListenerService.requestRebind(component)
+        }
     }
 }
