@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.t0nyhk.bilyrics.R
+import io.github.t0nyhk.bilyrics.data.LrcLib
 import io.github.t0nyhk.bilyrics.data.LyricsRepository
 import io.github.t0nyhk.bilyrics.data.SecretStore
 import io.github.t0nyhk.bilyrics.model.HistoryEntry
@@ -26,11 +27,45 @@ import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicReference
 
 sealed interface UiState {
     data object Idle : UiState
     data class Loading(val stage: String) : UiState
     data class Done(val result: LyricsResult) : UiState
+}
+
+/**
+ * Turns the reports of a lookup into what the screen shows: before the lyrics are found it is a "loading" screen, and
+ * once they are found the lyrics stay on the screen while the translation is going, with the current stage as a chip.
+ */
+internal class LoadProgress(private val publish: (UiState) -> Unit) {
+    private val preview = AtomicReference<LyricsResult.Found?>(null)
+
+    /** The original lyrics were found: show them at once. */
+    fun onPreview(found: LyricsResult.Found) {
+        preview.set(found)
+        publish(UiState.Done(found))
+    }
+
+    /** The app started the next stage. */
+    fun onStage(stage: String) {
+        val found = preview.get()
+        publish(if (found == null) UiState.Loading(stage) else UiState.Done(found.copy(progress = stage)))
+    }
+}
+
+/**
+ * Whether a swipe down should look the song up again. A translation that failed is repeated (a neural network that
+ * failed only matters if one is connected); a song that was translated, or has nothing to translate, is left as it is.
+ */
+internal fun LyricsResult.worthRetrying(llmConfigured: Boolean): Boolean = when (this) {
+    is LyricsResult.Error, LyricsResult.NotFound -> true
+    is LyricsResult.Found -> when (note) {
+        Note.TRANSLATION_FAILED -> true
+        Note.LLM_PARTLY_FAILED, Note.LLM_FAILED_USED_ML_KIT -> llmConfigured
+        else -> false
+    }
 }
 
 class LyricsViewModel(app: Application) : AndroidViewModel(app) {
@@ -193,6 +228,15 @@ class LyricsViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- "connect a neural network" dialog (shown once) ----------
 
+    /** The manual search in lrclib; a picked song is translated with the current language and neural network. */
+    internal val manual = ManualSearch(
+        scope = viewModelScope,
+        findSongs = LrcLib::searchSongs,
+        translate = { song, onPreview, onStage ->
+            repo.loadSong(song, _targetLang.value, _llm.value.takeIf { it.isConfigured }, onPreview, onStage)
+        },
+    )
+
     private val _onboardingDone = MutableStateFlow(prefs.getBoolean(KEY_ONBOARDING, false))
     val onboardingDone: StateFlow<Boolean> = _onboardingDone.asStateFlow()
 
@@ -241,19 +285,13 @@ class LyricsViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun refresh() {
         val s = _state.value as? UiState.Done ?: return
-        val again = when (val r = s.result) {
-            is LyricsResult.Found ->
-                _llm.value.isConfigured &&
-                    (r.note == Note.LLM_FAILED_USED_ML_KIT || r.note == Note.TRANSLATION_FAILED)
-            is LyricsResult.Error -> true
-            LyricsResult.NotFound -> {
-                // A swipe down searches for the song again (otherwise "not found" is remembered for a few hours).
-                (listOfNotNull(NowPlaying.track.value) + NowPlaying.alternatives.value)
-                    .forEach { repo.forgetNotFound(it) }
-                true
-            }
+        val r = s.result
+        if (r is LyricsResult.NotFound) {
+            // A swipe down searches for the song again (otherwise "not found" is remembered for a few hours).
+            (listOfNotNull(NowPlaying.track.value) + NowPlaying.alternatives.value)
+                .forEach { repo.forgetNotFound(it) }
         }
-        if (again) retryTick.value++
+        if (r.worthRetrying(_llm.value.isConfigured)) retryTick.value++
     }
 
     private data class Request(val track: Track?, val target: Lang, val llm: LlmConfig)
@@ -281,12 +319,15 @@ class LyricsViewModel(app: Application) : AndroidViewModel(app) {
                         val app = getApplication<Application>()
                         _shown.value = t
                         _state.value = UiState.Loading(app.getString(R.string.stage_searching))
+                        val progress = LoadProgress { _state.value = it }
                         val loaded = repo.load(
                             t,
                             NowPlaying.alternatives.value,
                             r.target,
                             r.llm.takeIf { it.isConfigured },
-                        ) { stage -> _state.value = UiState.Loading(stage) }
+                            onPreview = progress::onPreview,
+                            onStage = progress::onStage,
+                        )
                         _shown.value = loaded.track
                         _state.value = UiState.Done(loaded.result)
                     }

@@ -12,8 +12,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
-/** The app screens. DETAIL is a song opened from the history. */
-internal enum class Screen { MAIN, HISTORY, DETAIL, SETTINGS, ABOUT, PRIVACY, LICENSES, DISCLAIMER }
+/**
+ * The app screens. DETAIL is a song opened from the history, SEARCH is the manual search in lrclib and SEARCH_RESULT
+ * is a song picked there.
+ */
+internal enum class Screen {
+    MAIN, HISTORY, DETAIL, SEARCH, SEARCH_RESULT, SETTINGS, ABOUT, PRIVACY, LICENSES, DISCLAIMER
+}
 
 /** The main screen with the lyrics; the other pages are opened from the ⋮ menu at the top. */
 @Composable
@@ -32,8 +37,10 @@ internal fun MainContent(vm: LyricsViewModel, dark: Boolean) {
             query = ""
             return@BackHandler
         }
+        if (screen == Screen.SEARCH_RESULT) vm.manual.close()
         screen = when (screen) {
             Screen.DETAIL -> Screen.HISTORY
+            Screen.SEARCH_RESULT -> Screen.SEARCH
             Screen.PRIVACY, Screen.LICENSES, Screen.DISCLAIMER -> Screen.ABOUT
             else -> Screen.MAIN
         }
@@ -62,6 +69,18 @@ internal fun MainContent(vm: LyricsViewModel, dark: Boolean) {
                     onBack = { screen = Screen.MAIN },
                 )
                 Screen.DETAIL -> DetailPage(vm, detailKey, onBack = { screen = Screen.HISTORY })
+                Screen.SEARCH -> SearchPage(
+                    vm,
+                    onBack = { screen = Screen.MAIN },
+                    onOpen = { screen = Screen.SEARCH_RESULT },
+                )
+                Screen.SEARCH_RESULT -> SearchResultPage(
+                    vm,
+                    onBack = {
+                        vm.manual.close()
+                        screen = Screen.SEARCH
+                    },
+                )
                 Screen.SETTINGS -> SettingsPage(vm, dark, onBack = { screen = Screen.MAIN })
                 Screen.ABOUT -> AboutPage(onBack = { screen = Screen.MAIN }, onOpen = { screen = it })
                 Screen.PRIVACY -> PrivacyPage(onBack = { screen = Screen.ABOUT })
