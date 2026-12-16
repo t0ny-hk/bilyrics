@@ -7,7 +7,7 @@
 <div align="center">
   
 # BiLyrics — listen and translate
-BiLyrics is an Android companion app for any music player. It sees which track is playing, finds the lyrics and shows them line by line: the original, and the translation right below it.
+BiLyrics is an Android app that brings lyrics and translations to any music player. It automatically detects the currently playing song, finds its lyrics and displays the original text alongside a line-by-line translation, making it easier to understand the music you're listening to.
 
 [🇬🇧 English](README.md)&emsp;[🇷🇺 Russian](README.ru.md)
 </div>
@@ -29,6 +29,14 @@ BiLyrics is an Android companion app for any music player. It sees which track i
 4. The result is saved on the phone, so the next time the song opens instantly.
 
 The API key is entered only in the app settings and is stored on the device in encrypted form.
+
+## Screenshots
+
+<p align="center">  
+<picture>
+  <img src="assets/screenshots.png" width="900">
+</picture>
+</p>
 
 ## Install
 
