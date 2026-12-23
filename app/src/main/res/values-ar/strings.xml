@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. أصحاب الحقوق\nيمكن لأصحاب الحقوق الذين يرون أن حقوقهم قد تأثرت مراسلة: %1$s</string>
     <string name="perm_help_title">لا يمكنك التفعيل؟</string>
     <string name="perm_help_body">إذا ظهرت رسالة «إعداد مقيَّد» من النظام، فهذا طبيعي للتطبيقات المثبّتة من ملف وليس من متجر.\n1. افتح إعدادات الهاتف ← التطبيقات ← %1$s.\n2. اضغط على ⋮ (أعلى اليمين) ثم اختر «السماح بالإعدادات المقيَّدة».\n3. ارجع إلى هنا وفعّل الوصول إلى الإشعارات مجددًا.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">الوصول السريع</string>
+    <string name="tile_section_description">أضف BiLyrics إلى الإعدادات السريعة لفتح التطبيق بلمسة واحدة.</string>
+    <string name="tile_add_button">إضافة مربع إلى الإعدادات السريعة</string>
+    <string name="tile_manual_title">إضافة مربع BiLyrics</string>
+    <string name="tile_manual_body">اسحب إلى الأسفل من أعلى الشاشة لفتح الإعدادات السريعة. اضغط على زر التعديل، وابحث عن BiLyrics في قائمة المربعات المتاحة، ثم اسحبه إلى المربعات النشطة.</string>
+    <string name="action_ok">حسنًا</string>
 </resources>
