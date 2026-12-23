@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. Titulares de derechos\nLos titulares de derechos que consideren que sus derechos se ven afectados pueden escribir a: %1$s</string>
     <string name="perm_help_title">¿No puede activarlo?</string>
     <string name="perm_help_body">Si el sistema muestra «Ajuste restringido», es normal en las aplicaciones instaladas desde un archivo y no desde una tienda.\n1. Abra los ajustes del teléfono → Aplicaciones → %1$s.\n2. Pulse ⋮ (arriba a la derecha) y elija «Permitir ajustes restringidos».\n3. Vuelva aquí y active de nuevo el acceso a las notificaciones.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">Acceso rápido</string>
+    <string name="tile_section_description">Añade BiLyrics a los ajustes rápidos para abrir la aplicación con un solo toque.</string>
+    <string name="tile_add_button">Añadir mosaico de ajustes rápidos</string>
+    <string name="tile_manual_title">Añadir el mosaico de BiLyrics</string>
+    <string name="tile_manual_body">Desliza hacia abajo desde la parte superior de la pantalla para abrir los ajustes rápidos. Toca el botón de edición, busca BiLyrics en la lista de mosaicos disponibles y arrástralo a los mosaicos activos.</string>
+    <string name="action_ok">Aceptar</string>
 </resources>
