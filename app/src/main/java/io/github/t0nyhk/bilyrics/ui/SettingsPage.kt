@@ -1,5 +1,6 @@
 package io.github.t0nyhk.bilyrics.ui
 
+import android.app.StatusBarManager
 import android.content.ComponentName
 import android.graphics.drawable.Icon
 import android.os.Build
@@ -106,8 +107,8 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
         OutlinedButton(
             onClick = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    android.service.quicksettings.TileService.requestAddTileService(
-                        context,
+                    context.getSystemService(StatusBarManager::class.java).requestAddTileService(
+
                         ComponentName(context, TileService::class.java),
                         context.getString(R.string.tile_label),
                         Icon.createWithResource(context, R.drawable.ic_launcher_monochrome),
