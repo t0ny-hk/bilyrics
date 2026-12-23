@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. 権利者の方へ\n権利が侵害されているとお考えの権利者の方は、次の宛先までご連絡ください：%1$s</string>
     <string name="perm_help_title">オンにできませんか？</string>
     <string name="perm_help_body">システムに「制限された設定」と表示される場合、ストアではなくファイルからインストールしたアプリでは通常の動作です。\n1. 端末の設定 → アプリ → %1$s を開きます。\n2. 右上の ⋮ をタップし、「制限された設定を許可」を選びます。\n3. ここへ戻り、通知へのアクセスをもう一度オンにします。</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">クイックアクセス</string>
+    <string name="tile_section_description">BiLyricsをクイック設定に追加すると、ワンタップでアプリを開けます。</string>
+    <string name="tile_add_button">クイック設定にタイルを追加</string>
+    <string name="tile_manual_title">BiLyricsタイルを追加</string>
+    <string name="tile_manual_body">画面の上端から下にスワイプしてクイック設定を開きます。編集ボタンをタップし、利用可能なタイル一覧からBiLyricsを見つけて、使用中のタイル領域にドラッグします。</string>
+    <string name="action_ok">OK</string>
 </resources>
