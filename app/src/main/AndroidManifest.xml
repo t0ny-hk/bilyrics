@@ -24,6 +24,17 @@
             </intent-filter>
         </activity>
 
+        <service
+            android:name=".TileService"
+            android:label="@string/tile_label"
+            android:icon="@drawable/ic_launcher_monochrome"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Needed only to get access to the active media sessions (what is playing now). -->
         <service
             android:name=".service.MediaListenerService"
