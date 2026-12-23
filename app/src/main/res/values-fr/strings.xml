@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. Ayants droit\nLes ayants droit qui estiment que leurs droits sont affectés peuvent écrire à : %1$s</string>
     <string name="perm_help_title">Impossible de l’activer ?</string>
     <string name="perm_help_body">Si le système affiche « Paramètre restreint », c’est normal pour une application installée à partir d’un fichier et non d’une boutique.\n1. Ouvrez les paramètres du téléphone → Applications → %1$s.\n2. Appuyez sur ⋮ (en haut à droite) et choisissez « Autoriser les paramètres restreints ».\n3. Revenez ici et activez de nouveau l’accès aux notifications.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">Accès rapide</string>
+    <string name="tile_section_description">Ajoutez BiLyrics aux réglages rapides pour ouvrir l’application en un seul geste.</string>
+    <string name="tile_add_button">Ajouter la tuile des réglages rapides</string>
+    <string name="tile_manual_title">Ajouter la tuile BiLyrics</string>
+    <string name="tile_manual_body">Balayez l’écran vers le bas depuis le haut pour ouvrir les réglages rapides. Touchez le bouton de modification, trouvez BiLyrics dans la liste des tuiles disponibles, puis faites-la glisser parmi les tuiles actives.</string>
+    <string name="action_ok">OK</string>
 </resources>
