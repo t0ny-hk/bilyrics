@@ -1,5 +1,8 @@
 package io.github.t0nyhk.bilyrics.ui
 
+import android.content.ComponentName
+import android.graphics.drawable.Icon
+import android.os.Build
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,21 +31,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.t0nyhk.bilyrics.R
+import io.github.t0nyhk.bilyrics.TileService
 import io.github.t0nyhk.bilyrics.translate.Lang
 import io.github.t0nyhk.bilyrics.ui.components.PageHeader
 
 @Composable
 internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit) {
+    val context = LocalContext.current
     val hide by vm.hideTranslation.collectAsStateWithLifecycle()
     val fontIndex by vm.fontSize.collectAsStateWithLifecycle()
     val target by vm.targetLang.collectAsStateWithLifecycle()
     val profiles by vm.profiles.collectAsStateWithLifecycle()
     val activeId by vm.activeId.collectAsStateWithLifecycle()
     var confirmClear by remember { mutableStateOf(false) }
+    var showTileHelp by remember { mutableStateOf(false) }
 
     Column(
         Modifier
@@ -88,12 +95,55 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
         }
 
         Spacer(Modifier.height(24.dp))
+        Text(stringResource(R.string.tile_section_title), style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.tile_section_description),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    android.service.quicksettings.TileService.requestAddTileService(
+                        context,
+                        ComponentName(context, TileService::class.java),
+                        context.getString(R.string.tile_label),
+                        Icon.createWithResource(context, R.drawable.ic_launcher_monochrome),
+                        context.mainExecutor,
+                    ) {
+                        // Android handles the result; the user can retry this action at any time.
+                    }
+                } else {
+                    showTileHelp = true
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.tile_add_button))
+        }
+
+        Spacer(Modifier.height(24.dp))
         LlmSection(profiles, activeId, vm)
         Spacer(Modifier.height(24.dp))
         OutlinedButton(onClick = { confirmClear = true }, Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.clear_history))
         }
         Spacer(Modifier.height(24.dp))
+    }
+
+    if (showTileHelp) {
+        AlertDialog(
+            onDismissRequest = { showTileHelp = false },
+            title = { Text(stringResource(R.string.tile_manual_title)) },
+            text = { Text(stringResource(R.string.tile_manual_body)) },
+            confirmButton = {
+                TextButton(onClick = { showTileHelp = false }) {
+                    Text(stringResource(R.string.action_ok))
+                }
+            },
+        )
     }
 
     if (confirmClear) {
