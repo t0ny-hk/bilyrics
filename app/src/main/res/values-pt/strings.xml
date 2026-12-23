@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. Titulares de direitos\nOs titulares de direitos que entendam que seus direitos foram afetados podem escrever para: %1$s</string>
     <string name="perm_help_title">Não consegue ativar?</string>
     <string name="perm_help_body">Se o sistema mostrar «Configuração restrita», isso é normal em aplicativos instalados a partir de um arquivo, e não de uma loja.\n1. Abra as configurações do telefone → Aplicativos → %1$s.\n2. Toque em ⋮ (canto superior direito) e escolha «Permitir configurações restritas».\n3. Volte aqui e ative novamente o acesso às notificações.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">Acesso rápido</string>
+    <string name="tile_section_description">Adicione o BiLyrics às Configurações rápidas para abrir o aplicativo com um toque.</string>
+    <string name="tile_add_button">Adicionar bloco às Configurações rápidas</string>
+    <string name="tile_manual_title">Adicionar o bloco BiLyrics</string>
+    <string name="tile_manual_body">Deslize de cima para baixo na tela para abrir as Configurações rápidas. Toque no botão de edição, encontre o BiLyrics na lista de blocos disponíveis e arraste-o para os blocos ativos.</string>
+    <string name="action_ok">OK</string>
 </resources>
