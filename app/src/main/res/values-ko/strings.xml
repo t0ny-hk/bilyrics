@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. 권리자\n자신의 권리가 침해되었다고 판단하는 권리자는 다음 주소로 연락해 주십시오: %1$s</string>
     <string name="perm_help_title">켤 수 없나요?</string>
     <string name="perm_help_body">시스템에 “제한된 설정”이 표시되면, 스토어가 아닌 파일로 설치한 앱에서 나타나는 정상적인 동작입니다.\n1. 휴대폰의 설정 → 앱 → %1$s를 엽니다.\n2. 오른쪽 위의 ⋮를 누르고 “제한된 설정 허용”을 선택합니다.\n3. 이곳으로 돌아와 알림 접근을 다시 켭니다.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">빠른 실행</string>
+    <string name="tile_section_description">BiLyrics를 빠른 설정에 추가하면 한 번의 탭으로 앱을 열 수 있습니다.</string>
+    <string name="tile_add_button">빠른 설정 타일 추가</string>
+    <string name="tile_manual_title">BiLyrics 타일 추가</string>
+    <string name="tile_manual_body">화면 상단에서 아래로 스와이프해 빠른 설정을 엽니다. 편집 버튼을 누르고 사용 가능한 타일 목록에서 BiLyrics를 찾아 활성 타일 영역으로 드래그하세요.</string>
+    <string name="action_ok">확인</string>
 </resources>
