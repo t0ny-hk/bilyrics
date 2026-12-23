@@ -2,6 +2,7 @@ package io.github.t0nyhk.bilyrics
 
 import android.content.ComponentName
 import android.content.Intent
+import android.app.StatusBarManager
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Bundle
@@ -82,8 +83,8 @@ class MainActivity : ComponentActivity() {
         // Save before opening the system dialog to prevent duplicate prompts on recreation.
         prefs.edit().putBoolean(KEY_TILE_PROMPTED, true).apply()
 
-        android.service.quicksettings.TileService.requestAddTileService(
-            this,
+        getSystemService(StatusBarManager::class.java).requestAddTileService(
+
             ComponentName(this, TileService::class.java),
             getString(R.string.tile_label),
             Icon.createWithResource(this, R.drawable.ic_launcher_monochrome),
