@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. Rechteinhaber\nRechteinhaber, die ihre Rechte als betroffen ansehen, können sich wenden an: %1$s</string>
     <string name="perm_help_title">Lässt es sich nicht aktivieren?</string>
     <string name="perm_help_body">Zeigt das System „Eingeschränkte Einstellung“ an, ist das bei Apps normal, die aus einer Datei und nicht aus einem Store installiert wurden.\n1. Öffnen Sie die Systemeinstellungen → Apps → %1$s.\n2. Tippen Sie oben rechts auf ⋮ und wählen Sie „Eingeschränkte Einstellungen zulassen“.\n3. Kehren Sie hierher zurück und aktivieren Sie den Zugriff auf Benachrichtigungen erneut.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">Schnellzugriff</string>
+    <string name="tile_section_description">Füge BiLyrics zu den Schnelleinstellungen hinzu, um die App mit einem Fingertipp zu öffnen.</string>
+    <string name="tile_add_button">Kachel zu den Schnelleinstellungen hinzufügen</string>
+    <string name="tile_manual_title">BiLyrics-Kachel hinzufügen</string>
+    <string name="tile_manual_body">Wische vom oberen Bildschirmrand nach unten, um die Schnelleinstellungen zu öffnen. Tippe auf die Schaltfläche zum Bearbeiten, suche BiLyrics in der Liste verfügbarer Kacheln und ziehe die Kachel in den aktiven Bereich.</string>
+    <string name="action_ok">OK</string>
 </resources>
