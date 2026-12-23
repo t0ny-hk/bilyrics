@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. अधिकार धारक\nजो अधिकार धारक मानते हैं कि उनके अधिकार प्रभावित हुए हैं, वे इस पते पर लिख सकते हैं: %1$s</string>
     <string name="perm_help_title">चालू नहीं हो रहा?</string>
     <string name="perm_help_body">यदि सिस्टम “प्रतिबंधित सेटिंग” दिखाता है, तो यह उन ऐप्स के लिए सामान्य है जो स्टोर के बजाय फ़ाइल से इंस्टॉल किए गए हैं।\n1. फ़ोन की सेटिंग → ऐप्स → %1$s खोलें।\n2. ⋮ (ऊपर दाईं ओर) दबाएँ और “प्रतिबंधित सेटिंग की अनुमति दें” चुनें।\n3. यहाँ लौटें और सूचनाओं की पहुँच फिर से चालू करें।</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">त्वरित पहुँच</string>
+    <string name="tile_section_description">ऐप को एक टैप में खोलने के लिए BiLyrics को क्विक सेटिंग्स में जोड़ें।</string>
+    <string name="tile_add_button">क्विक सेटिंग्स टाइल जोड़ें</string>
+    <string name="tile_manual_title">BiLyrics टाइल जोड़ें</string>
+    <string name="tile_manual_body">क्विक सेटिंग्स खोलने के लिए स्क्रीन के ऊपर से नीचे की ओर स्वाइप करें। संपादित करें बटन पर टैप करें, उपलब्ध टाइलों की सूची में BiLyrics ढूँढें और उसे सक्रिय टाइलों में खींचें।</string>
+    <string name="action_ok">ठीक है</string>
 </resources>
