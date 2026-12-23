@@ -103,4 +103,12 @@
     <string name="disclaimer_s6">6. Titolari dei diritti\nI titolari dei diritti che ritengano lesi i propri diritti possono scrivere a: %1$s</string>
     <string name="perm_help_title">Non riesce ad attivarlo?</string>
     <string name="perm_help_body">Se il sistema mostra «Impostazione limitata», è normale per le app installate da un file anziché da uno store.\n1. Apra le impostazioni del telefono → App → %1$s.\n2. Tocchi ⋮ (in alto a destra) e scelga «Consenti impostazioni limitate».\n3. Torni qui e attivi di nuovo l’accesso alle notifiche.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_section_title">Accesso rapido</string>
+    <string name="tile_section_description">Aggiungi BiLyrics alle Impostazioni rapide per aprire l’app con un solo tocco.</string>
+    <string name="tile_add_button">Aggiungi riquadro alle Impostazioni rapide</string>
+    <string name="tile_manual_title">Aggiungere il riquadro BiLyrics</string>
+    <string name="tile_manual_body">Scorri verso il basso dal bordo superiore dello schermo per aprire le Impostazioni rapide. Tocca il pulsante di modifica, trova BiLyrics nell’elenco dei riquadri disponibili e trascinalo tra quelli attivi.</string>
+    <string name="action_ok">OK</string>
 </resources>
