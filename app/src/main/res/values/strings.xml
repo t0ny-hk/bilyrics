@@ -125,4 +125,13 @@
     <string name="disclaimer_s6">6. Rights holders\nRights holders who believe that their rights are affected may write to: %1$s</string>
     <string name="perm_help_title">Can’t turn it on?</string>
     <string name="perm_help_body">If the system shows “Restricted setting”, this is normal for apps installed from a file rather than from a store.\n1. Open the phone’s Settings → Apps → %1$s.\n2. Tap ⋮ (top right) and choose “Allow restricted settings”.\n3. Return here and turn on notification access again.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_label">BiLyrics</string>
+    <string name="tile_section_title">Quick access</string>
+    <string name="tile_section_description">Add BiLyrics to Quick Settings to open the app with one tap.</string>
+    <string name="tile_add_button">Add Quick Settings tile</string>
+    <string name="tile_manual_title">Add the BiLyrics tile</string>
+    <string name="tile_manual_body">Open Quick Settings by swiping down from the top of the screen. Tap the edit button, find BiLyrics in the list of available tiles, then drag it into your active tiles.</string>
+    <string name="action_ok">OK</string>
 </resources>
