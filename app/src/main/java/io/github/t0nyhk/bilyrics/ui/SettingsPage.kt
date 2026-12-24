@@ -2,7 +2,6 @@ package io.github.t0nyhk.bilyrics.ui
 
 import android.app.StatusBarManager
 import android.content.ComponentName
-import android.graphics.drawable.Icon
 import android.os.Build
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
