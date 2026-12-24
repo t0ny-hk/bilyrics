@@ -111,4 +111,9 @@
     <string name="tile_manual_title">Adicionar o bloco BiLyrics</string>
     <string name="tile_manual_body">Deslize de cima para baixo na tela para abrir as Configurações rápidas. Toque no botão de edição, encontre o BiLyrics na lista de blocos disponíveis e arraste-o para os blocos ativos.</string>
     <string name="action_ok">OK</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">Adicionar o BiLyrics às Configurações rápidas?</string>
+    <string name="tile_prompt_body">Você poderá abrir o BiLyrics com um toque no painel de notificações. O Android solicitará a confirmação para adicionar o bloco.</string>
+    <string name="tile_prompt_add">Adicionar</string>
 </resources>
