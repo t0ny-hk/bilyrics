@@ -111,4 +111,9 @@
     <string name="tile_manual_title">添加 BiLyrics 磁贴</string>
     <string name="tile_manual_body">从屏幕顶部向下滑动以打开快捷设置。点击编辑按钮，在可用磁贴列表中找到 BiLyrics，然后将其拖动到已启用的磁贴区域。</string>
     <string name="action_ok">确定</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">将 BiLyrics 添加到快捷设置？</string>
+    <string name="tile_prompt_body">之后你可以在通知栏中轻点一次打开 BiLyrics。Android 随后会请求确认是否添加磁贴。</string>
+    <string name="tile_prompt_add">添加</string>
 </resources>
