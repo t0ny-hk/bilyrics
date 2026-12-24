@@ -111,4 +111,9 @@
     <string name="tile_manual_title">Añadir el mosaico de BiLyrics</string>
     <string name="tile_manual_body">Desliza hacia abajo desde la parte superior de la pantalla para abrir los ajustes rápidos. Toca el botón de edición, busca BiLyrics en la lista de mosaicos disponibles y arrástralo a los mosaicos activos.</string>
     <string name="action_ok">Aceptar</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">¿Añadir BiLyrics a los ajustes rápidos?</string>
+    <string name="tile_prompt_body">Podrás abrir BiLyrics con un solo toque desde el panel de notificaciones. Android te pedirá que confirmes la incorporación del mosaico.</string>
+    <string name="tile_prompt_add">Añadir</string>
 </resources>
