@@ -111,4 +111,9 @@
     <string name="tile_manual_title">BiLyricsタイルを追加</string>
     <string name="tile_manual_body">画面の上端から下にスワイプしてクイック設定を開きます。編集ボタンをタップし、利用可能なタイル一覧からBiLyricsを見つけて、使用中のタイル領域にドラッグします。</string>
     <string name="action_ok">OK</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">BiLyricsをクイック設定に追加しますか？</string>
+    <string name="tile_prompt_body">通知シェードからワンタップでBiLyricsを開けるようになります。続いてAndroidがタイルの追加確認を表示します。</string>
+    <string name="tile_prompt_add">追加</string>
 </resources>
