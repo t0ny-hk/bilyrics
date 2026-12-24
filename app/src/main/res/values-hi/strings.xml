@@ -111,4 +111,9 @@
     <string name="tile_manual_title">BiLyrics टाइल जोड़ें</string>
     <string name="tile_manual_body">क्विक सेटिंग्स खोलने के लिए स्क्रीन के ऊपर से नीचे की ओर स्वाइप करें। संपादित करें बटन पर टैप करें, उपलब्ध टाइलों की सूची में BiLyrics ढूँढें और उसे सक्रिय टाइलों में खींचें।</string>
     <string name="action_ok">ठीक है</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">क्या BiLyrics को क्विक सेटिंग्स में जोड़ें?</string>
+    <string name="tile_prompt_body">आप नोटिफ़िकेशन पैनल से एक टैप में BiLyrics खोल सकेंगे। इसके बाद Android टाइल जोड़ने की पुष्टि माँगेगा।</string>
+    <string name="tile_prompt_add">जोड़ें</string>
 </resources>
