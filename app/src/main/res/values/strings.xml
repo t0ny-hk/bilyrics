@@ -134,4 +134,9 @@
     <string name="tile_manual_title">Add the BiLyrics tile</string>
     <string name="tile_manual_body">Open Quick Settings by swiping down from the top of the screen. Tap the edit button, find BiLyrics in the list of available tiles, then drag it into your active tiles.</string>
     <string name="action_ok">OK</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">Add BiLyrics to Quick Settings?</string>
+    <string name="tile_prompt_body">You can open BiLyrics from the notification shade with one tap. Android will ask you to confirm adding the tile.</string>
+    <string name="tile_prompt_add">Add tile</string>
 </resources>
