@@ -111,4 +111,9 @@
     <string name="tile_manual_title">Aggiungere il riquadro BiLyrics</string>
     <string name="tile_manual_body">Scorri verso il basso dal bordo superiore dello schermo per aprire le Impostazioni rapide. Tocca il pulsante di modifica, trova BiLyrics nell’elenco dei riquadri disponibili e trascinalo tra quelli attivi.</string>
     <string name="action_ok">OK</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">Aggiungere BiLyrics alle Impostazioni rapide?</string>
+    <string name="tile_prompt_body">Potrai aprire BiLyrics con un solo tocco dal pannello delle notifiche. Android ti chiederà di confermare l’aggiunta del riquadro.</string>
+    <string name="tile_prompt_add">Aggiungi</string>
 </resources>
