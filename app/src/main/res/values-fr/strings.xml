@@ -111,4 +111,9 @@
     <string name="tile_manual_title">Ajouter la tuile BiLyrics</string>
     <string name="tile_manual_body">Balayez l’écran vers le bas depuis le haut pour ouvrir les réglages rapides. Touchez le bouton de modification, trouvez BiLyrics dans la liste des tuiles disponibles, puis faites-la glisser parmi les tuiles actives.</string>
     <string name="action_ok">OK</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">Ajouter BiLyrics aux réglages rapides ?</string>
+    <string name="tile_prompt_body">Vous pourrez ouvrir BiLyrics d’un seul geste depuis le volet des notifications. Android vous demandera de confirmer l’ajout de la tuile.</string>
+    <string name="tile_prompt_add">Ajouter</string>
 </resources>
