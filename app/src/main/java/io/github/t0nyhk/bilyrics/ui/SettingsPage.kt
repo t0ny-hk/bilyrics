@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.t0nyhk.bilyrics.R
 import io.github.t0nyhk.bilyrics.TileService
+import io.github.t0nyhk.bilyrics.TileIcon
 import io.github.t0nyhk.bilyrics.translate.Lang
 import io.github.t0nyhk.bilyrics.ui.components.PageHeader
 
@@ -51,6 +52,7 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
     val activeId by vm.activeId.collectAsStateWithLifecycle()
     var confirmClear by remember { mutableStateOf(false) }
     var showTileHelp by remember { mutableStateOf(false) }
+    var showTilePrompt by remember { mutableStateOf(false) }
 
     Column(
         Modifier
@@ -107,15 +109,7 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
         OutlinedButton(
             onClick = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    context.getSystemService(StatusBarManager::class.java).requestAddTileService(
-
-                        ComponentName(context, TileService::class.java),
-                        context.getString(R.string.tile_label),
-                        Icon.createWithResource(context, R.drawable.ic_launcher_monochrome),
-                        context.mainExecutor,
-                    ) {
-                        // Android handles the result; the user can retry this action at any time.
-                    }
+                    showTilePrompt = true
                 } else {
                     showTileHelp = true
                 }
@@ -132,6 +126,36 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
             Text(stringResource(R.string.clear_history))
         }
         Spacer(Modifier.height(24.dp))
+    }
+
+    if (showTilePrompt) {
+        AlertDialog(
+            onDismissRequest = { showTilePrompt = false },
+            title = { Text(stringResource(R.string.tile_prompt_title)) },
+            text = { Text(stringResource(R.string.tile_prompt_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showTilePrompt = false
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        context.getSystemService(StatusBarManager::class.java).requestAddTileService(
+                            ComponentName(context, TileService::class.java),
+                            context.getString(R.string.tile_label),
+                            TileIcon.create(context),
+                            context.mainExecutor,
+                        ) {
+                            // Android handles the user's decision. The user can retry from Settings.
+                        }
+                    }
+                }) {
+                    Text(stringResource(R.string.tile_prompt_add))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showTilePrompt = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
     }
 
     if (showTileHelp) {
