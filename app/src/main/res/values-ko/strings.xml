@@ -111,4 +111,9 @@
     <string name="tile_manual_title">BiLyrics 타일 추가</string>
     <string name="tile_manual_body">화면 상단에서 아래로 스와이프해 빠른 설정을 엽니다. 편집 버튼을 누르고 사용 가능한 타일 목록에서 BiLyrics를 찾아 활성 타일 영역으로 드래그하세요.</string>
     <string name="action_ok">확인</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">BiLyrics를 빠른 설정에 추가할까요?</string>
+    <string name="tile_prompt_body">알림 창에서 한 번 탭해 BiLyrics를 열 수 있습니다. 이어서 Android에서 타일 추가를 확인합니다.</string>
+    <string name="tile_prompt_add">추가</string>
 </resources>
