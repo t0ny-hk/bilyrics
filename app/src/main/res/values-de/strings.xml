@@ -111,4 +111,9 @@
     <string name="tile_manual_title">BiLyrics-Kachel hinzufügen</string>
     <string name="tile_manual_body">Wische vom oberen Bildschirmrand nach unten, um die Schnelleinstellungen zu öffnen. Tippe auf die Schaltfläche zum Bearbeiten, suche BiLyrics in der Liste verfügbarer Kacheln und ziehe die Kachel in den aktiven Bereich.</string>
     <string name="action_ok">OK</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">BiLyrics zu den Schnelleinstellungen hinzufügen?</string>
+    <string name="tile_prompt_body">Du kannst BiLyrics mit einem Fingertipp über die Benachrichtigungsleiste öffnen. Android bittet dich anschließend, das Hinzufügen der Kachel zu bestätigen.</string>
+    <string name="tile_prompt_add">Hinzufügen</string>
 </resources>
