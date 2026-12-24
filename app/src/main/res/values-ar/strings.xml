@@ -111,4 +111,9 @@
     <string name="tile_manual_title">إضافة مربع BiLyrics</string>
     <string name="tile_manual_body">اسحب إلى الأسفل من أعلى الشاشة لفتح الإعدادات السريعة. اضغط على زر التعديل، وابحث عن BiLyrics في قائمة المربعات المتاحة، ثم اسحبه إلى المربعات النشطة.</string>
     <string name="action_ok">حسنًا</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">هل تريد إضافة BiLyrics إلى الإعدادات السريعة؟</string>
+    <string name="tile_prompt_body">يمكنك فتح BiLyrics بلمسة واحدة من لوحة الإشعارات. سيطلب منك Android بعد ذلك تأكيد إضافة المربع.</string>
+    <string name="tile_prompt_add">إضافة</string>
 </resources>
