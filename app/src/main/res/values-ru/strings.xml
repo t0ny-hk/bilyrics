@@ -112,4 +112,9 @@
     <string name="tile_manual_title">Добавление плитки BiLyrics</string>
     <string name="tile_manual_body">Откройте быстрые настройки, проведя пальцем вниз от верхнего края экрана. Нажмите кнопку редактирования, найдите BiLyrics среди доступных плиток и перетащите её в активную область.</string>
     <string name="action_ok">Понятно</string>
+
+    <!-- Quick Settings tile prompt -->
+    <string name="tile_prompt_title">Добавить BiLyrics в быстрые настройки?</string>
+    <string name="tile_prompt_body">Вы сможете открывать BiLyrics одним нажатием из шторки уведомлений. Android попросит подтвердить добавление плитки.</string>
+    <string name="tile_prompt_add">Добавить</string>
 </resources>
