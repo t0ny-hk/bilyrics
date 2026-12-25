@@ -34,24 +34,32 @@ class MainActivity : ComponentActivity() {
 
     private var listenerGranted by mutableStateOf(false)
     private var showTilePrompt by mutableStateOf(false)
+    private var tileSetupComplete by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        tileSetupComplete = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            TileState.isPromptHandled(this)
+
         setContent {
             val vm: LyricsViewModel = viewModel()
             val override by vm.darkOverride.collectAsStateWithLifecycle()
             val onboardingDone by vm.onboardingDone.collectAsStateWithLifecycle()
             val dark = override ?: isSystemInDarkTheme()
 
-            LaunchedEffect(listenerGranted, onboardingDone) {
-                if (listenerGranted && onboardingDone) showTilePromptIfNeeded()
+            LaunchedEffect(listenerGranted, tileSetupComplete) {
+                if (listenerGranted && !tileSetupComplete) {
+                    showTilePrompt = true
+                }
             }
 
             AppTheme(dark) {
-                if (listenerGranted) {
+                // Keep the lyrics UI out of sight until the first-run Quick Settings
+                // choice (including Android's confirmation) has been completed.
+                if (listenerGranted && tileSetupComplete) {
                     MainContent(vm, dark)
                     if (!onboardingDone) OnboardingDialog(vm)
-                } else {
+                } else if (!listenerGranted) {
                     PermissionScreen(
                         onOpenSettings = {
                             startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
@@ -85,53 +93,55 @@ class MainActivity : ComponentActivity() {
         listenerGranted = NotificationManagerCompat
             .getEnabledListenerPackages(this)
             .contains(packageName)
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            TileState.isPromptHandled(this)
+        ) {
+            tileSetupComplete = true
+        }
+
+        if (listenerGranted && tileSetupComplete) ensureListenerBound()
+    }
+
+    /** The user's decision is remembered; declining never triggers another automatic prompt. */
+    private fun dismissTilePrompt() {
+        TileState.markPromptHandled(this)
+        showTilePrompt = false
+        tileSetupComplete = true
         if (listenerGranted) ensureListenerBound()
     }
 
     /**
-     * Show BiLyrics' themed explanation first. Android's own confirmation is
-     * still required and is displayed only after the user chooses Add.
+     * Show BiLyrics' themed explanation first. The main lyrics UI remains gated
+     * until Android returns the result of its own tile confirmation dialog.
      */
-    private fun showTilePromptIfNeeded() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
-        val prefs = getSharedPreferences(TILE_PREFS, MODE_PRIVATE)
-        if (prefs.getBoolean(KEY_TILE_PROMPTED, false)) return
-        showTilePrompt = true
-    }
-
-    private fun dismissTilePrompt() {
-        getSharedPreferences(TILE_PREFS, MODE_PRIVATE)
-            .edit().putBoolean(KEY_TILE_PROMPTED, true).apply()
-        showTilePrompt = false
-    }
-
     private fun confirmTilePrompt() {
-        dismissTilePrompt()
-        requestTileAddition()
-    }
+        showTilePrompt = false
+        val statusBarManager = getSystemService(StatusBarManager::class.java)
+        if (statusBarManager == null) {
+            dismissTilePrompt()
+            return
+        }
 
-    private fun requestTileAddition() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
-        getSystemService(StatusBarManager::class.java).requestAddTileService(
+        statusBarManager.requestAddTileService(
             ComponentName(this, TileService::class.java),
             getString(R.string.tile_label),
             TileIcon.create(this),
             mainExecutor,
         ) {
-            // Android handles the user's decision. Settings remains available for another attempt.
+            TileState.markPromptHandled(this)
+            tileSetupComplete = true
+            if (listenerGranted) ensureListenerBound()
         }
     }
 
     private fun ensureListenerBound() {
         lifecycleScope.launch {
             delay(BIND_WAIT_MS)
-            if (!MediaListenerService.connected.value) MediaListenerService.rebind(applicationContext)
+            if (!MediaListenerService.connected.value) {
+                MediaListenerService.rebind(applicationContext)
+            }
         }
-    }
-
-    private companion object {
-        const val TILE_PREFS = "quick_settings_tile"
-        const val KEY_TILE_PROMPTED = "tile_add_prompted"
     }
 }
 
