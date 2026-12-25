@@ -116,4 +116,5 @@
     <string name="tile_prompt_title">BiLyrics zu den Schnelleinstellungen hinzufügen?</string>
     <string name="tile_prompt_body">Du kannst BiLyrics mit einem Fingertipp über die Benachrichtigungsleiste öffnen. Android bittet dich anschließend, das Hinzufügen der Kachel zu bestätigen.</string>
     <string name="tile_prompt_add">Hinzufügen</string>
+    <string name="tile_added_status">Kachel bereits hinzugefügt</string>
 </resources>
