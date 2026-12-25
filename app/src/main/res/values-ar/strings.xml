@@ -116,4 +116,5 @@
     <string name="tile_prompt_title">هل تريد إضافة BiLyrics إلى الإعدادات السريعة؟</string>
     <string name="tile_prompt_body">يمكنك فتح BiLyrics بلمسة واحدة من لوحة الإشعارات. سيطلب منك Android بعد ذلك تأكيد إضافة المربع.</string>
     <string name="tile_prompt_add">إضافة</string>
+    <string name="tile_added_status">تمت إضافة المربع بالفعل</string>
 </resources>
