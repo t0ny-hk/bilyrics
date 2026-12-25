@@ -116,4 +116,5 @@
     <string name="tile_prompt_title">Aggiungere BiLyrics alle Impostazioni rapide?</string>
     <string name="tile_prompt_body">Potrai aprire BiLyrics con un solo tocco dal pannello delle notifiche. Android ti chiederà di confermare l’aggiunta del riquadro.</string>
     <string name="tile_prompt_add">Aggiungi</string>
+    <string name="tile_added_status">Riquadro già aggiunto</string>
 </resources>
