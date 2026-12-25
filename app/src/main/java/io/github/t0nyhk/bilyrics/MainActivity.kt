@@ -42,10 +42,7 @@ class MainActivity : ComponentActivity() {
             TileState.isPromptHandled(this)
 
         setContent {
-            val vm: LyricsViewModel = viewModel()
-            val override by vm.darkOverride.collectAsStateWithLifecycle()
-            val onboardingDone by vm.onboardingDone.collectAsStateWithLifecycle()
-            val dark = override ?: isSystemInDarkTheme()
+            val systemDark = isSystemInDarkTheme()
 
             LaunchedEffect(listenerGranted, tileSetupComplete) {
                 if (listenerGranted && !tileSetupComplete) {
@@ -53,12 +50,20 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            AppTheme(dark) {
-                // Keep the lyrics UI out of sight until the first-run Quick Settings
-                // choice (including Android's confirmation) has been completed.
+            AppTheme(systemDark) {
+                // Do not even create the lyrics ViewModel until the Quick Settings
+                // choice is complete. Its collectors start looking up and translating
+                // the current track as soon as the ViewModel is created.
                 if (listenerGranted && tileSetupComplete) {
-                    MainContent(vm, dark)
-                    if (!onboardingDone) OnboardingDialog(vm)
+                    val vm: LyricsViewModel = viewModel()
+                    val override by vm.darkOverride.collectAsStateWithLifecycle()
+                    val onboardingDone by vm.onboardingDone.collectAsStateWithLifecycle()
+                    val dark = override ?: systemDark
+
+                    AppTheme(dark) {
+                        MainContent(vm, dark)
+                        if (!onboardingDone) OnboardingDialog(vm)
+                    }
                 } else if (!listenerGranted) {
                     PermissionScreen(
                         onOpenSettings = {
