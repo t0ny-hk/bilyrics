@@ -3,14 +3,37 @@ package io.github.t0nyhk.bilyrics
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
+import android.service.quicksettings.Tile
 
 /**
  * Quick Settings tile that opens the main BiLyrics screen.
- *
- * The user adds this tile manually from the Quick Settings editor or through
- * the system add-tile prompt shown by the app.
  */
 class TileService : android.service.quicksettings.TileService() {
+
+    override fun onTileAdded() {
+        super.onTileAdded()
+        TileState.setAdded(this, true)
+        updateTileAppearance()
+    }
+
+    override fun onTileRemoved() {
+        TileState.setAdded(this, false)
+        super.onTileRemoved()
+    }
+
+    override fun onStartListening() {
+        super.onStartListening()
+        updateTileAppearance()
+    }
+
+    private fun updateTileAppearance() {
+        qsTile?.let { tile ->
+            tile.icon = TileIcon.create(this)
+            tile.label = getString(R.string.tile_label)
+            tile.state = Tile.STATE_INACTIVE
+            tile.updateTile()
+        }
+    }
 
     override fun onClick() {
         super.onClick()
