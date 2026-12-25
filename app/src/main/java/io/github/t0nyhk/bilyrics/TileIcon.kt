@@ -39,7 +39,7 @@ internal object TileIcon {
         )
         val canvas = Canvas(output)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        val maxGlyphSize = outputSize * 0.78f
+        val maxGlyphSize = outputSize * 0.94f
         val scale = minOf(
             maxGlyphSize / cropped.width,
             maxGlyphSize / cropped.height,
