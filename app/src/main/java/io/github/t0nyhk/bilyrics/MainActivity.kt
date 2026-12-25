@@ -128,7 +128,12 @@ class MainActivity : ComponentActivity() {
             getString(R.string.tile_label),
             TileIcon.create(this),
             mainExecutor,
-        ) {
+        ) { result ->
+            if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+            ) {
+                TileState.setAdded(this, true)
+            }
             TileState.markPromptHandled(this)
             tileSetupComplete = true
             if (listenerGranted) ensureListenerBound()
