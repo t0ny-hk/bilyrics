@@ -116,4 +116,5 @@
     <string name="tile_prompt_title">将 BiLyrics 添加到快捷设置？</string>
     <string name="tile_prompt_body">之后你可以在通知栏中轻点一次打开 BiLyrics。Android 随后会请求确认是否添加磁贴。</string>
     <string name="tile_prompt_add">添加</string>
+    <string name="tile_added_status">磁贴已添加</string>
 </resources>
