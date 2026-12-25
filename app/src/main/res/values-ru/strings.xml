@@ -117,4 +117,5 @@
     <string name="tile_prompt_title">Добавить BiLyrics в быстрые настройки?</string>
     <string name="tile_prompt_body">Вы сможете открывать BiLyrics одним нажатием из шторки уведомлений. Android попросит подтвердить добавление плитки.</string>
     <string name="tile_prompt_add">Добавить</string>
+    <string name="tile_added_status">Плитка уже добавлена</string>
 </resources>
