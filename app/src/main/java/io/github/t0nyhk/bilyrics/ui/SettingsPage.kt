@@ -35,15 +35,32 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import io.github.t0nyhk.bilyrics.R
 import io.github.t0nyhk.bilyrics.TileService
 import io.github.t0nyhk.bilyrics.TileIcon
+import io.github.t0nyhk.bilyrics.TileState
 import io.github.t0nyhk.bilyrics.translate.Lang
 import io.github.t0nyhk.bilyrics.ui.components.PageHeader
 
 @Composable
 internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var tileAdded by remember { mutableStateOf(TileState.isAdded(context)) }
+
+    DisposableEffect(lifecycleOwner, context) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                tileAdded = TileState.isAdded(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     val hide by vm.hideTranslation.collectAsStateWithLifecycle()
     val fontIndex by vm.fontSize.collectAsStateWithLifecycle()
     val target by vm.targetLang.collectAsStateWithLifecycle()
@@ -106,6 +123,7 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
         )
         Spacer(Modifier.height(8.dp))
         OutlinedButton(
+            enabled = !tileAdded,
             onClick = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     showTilePrompt = true
@@ -115,7 +133,7 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
             },
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(stringResource(R.string.tile_add_button))
+            Text(stringResource(if (tileAdded) R.string.tile_added_status else R.string.tile_add_button))
         }
 
         Spacer(Modifier.height(24.dp))
@@ -141,8 +159,13 @@ internal fun SettingsPage(vm: LyricsViewModel, dark: Boolean, onBack: () -> Unit
                             context.getString(R.string.tile_label),
                             TileIcon.create(context),
                             context.mainExecutor,
-                        ) {
-                            // Android handles the user's decision. The user can retry from Settings.
+                        ) { result ->
+                            if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                                result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+                            ) {
+                                TileState.setAdded(context, true)
+                            }
+                            tileAdded = TileState.isAdded(context)
                         }
                     }
                 }) {
