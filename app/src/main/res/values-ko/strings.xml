@@ -116,4 +116,5 @@
     <string name="tile_prompt_title">BiLyrics를 빠른 설정에 추가할까요?</string>
     <string name="tile_prompt_body">알림 창에서 한 번 탭해 BiLyrics를 열 수 있습니다. 이어서 Android에서 타일 추가를 확인합니다.</string>
     <string name="tile_prompt_add">추가</string>
+    <string name="tile_added_status">타일이 이미 추가되었습니다</string>
 </resources>
